@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Access Control · DAC & MAC · Trắc nghiệm</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try { var t = localStorage.getItem("ds-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="11" width="20" height="13" rx="3" style="fill:var(--accent)"/><path d="M8 11V8a5 5 0 0 1 10 0v3" fill="none" style="stroke:var(--accent)" stroke-width="2.4"/><circle cx="13" cy="17" r="2" style="fill:var(--surface)"/></svg>
+    Ôn thi Bảo mật CSDL
+  </a>
+  <nav aria-label="Liên kết chính">
+    <a href="../index.html">Lý thuyết</a>
+    <a href="../de-thi-thu.html">Đề thi thử</a>
+    <button class="btn theme-toggle" type="button" id="theme-btn" aria-label="Đổi giao diện sáng/tối"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  </nav>
+</header>
+<main class="page" id="root"><p>Đang tải câu hỏi…</p></main>
+<div class="page" style="padding-top:0"><footer class="footer">Các chương khác: <a href="ch1-security-architecture.html">Chương 1 · Kiến trúc bảo mật</a> · <a href="ch2-authentication.html">Chương 2 · Định danh & Xác thực</a> · <a href="ch3-cryptography.html">Chương 3 · Mật mã học</a> · <a href="ac-access-control.html">Access Control · DAC & MAC</a> · <a href="bio-biometrics.html">Biometric Template Protection</a> · <a href="ca-continuous-authentication.html">Continuous Authentication</a> · <a href="ifc-information-flow-control.html">Information Flow Control</a> · <a href="dfl-federated-learning.html">Privacy-Preserving FL</a> · <a href="dp-differential-privacy.html">Differential Privacy</a> · <a href="he-homomorphic-encryption.html">Homomorphic Encryption</a></footer></div>
+<script src="../assets/bank-core.js"></script>
+<script src="../assets/bank-topics.js"></script>
+<script src="../assets/quiz.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  document.getElementById("theme-btn").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    var dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ds-theme", next); } catch (e) {}
+  });
+  QZ.renderTopic("ac", document.getElementById("root"));
+})();
+</script>
+</body>
+</html>
