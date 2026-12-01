@@ -454,7 +454,7 @@ BANK.he = {
       a: 0, e: "Chọn lược đồ theo kiểu dữ liệu và yêu cầu độ chính xác." },
     { q: "Hệ thống e-voting cần cộng phiếu (0/1) một cách chính xác mà không lộ phiếu từng người. Lựa chọn HE phù hợp?",
       o: ["HE cộng chính xác trên số nguyên: Paillier (PHE) hoặc BFV/BGV", "CKKS vì làm việc với số thực", "RSA vì đồng hình nhân", "Không cần HE, dùng TLS là đủ"],
-      a: 0, e: "Kiểm phiếu chỉ cần tổng chính xác → đồng hình cộng; PHE (Paillier) nhanh, gọn và đã dùng thực tế cho bầu cử điện tử; nếu cần FHE thì BFV/BGV (exact). CKKS cho kết quả gần đúng → không phù hợp đếm phiếu." },
+      a: 0, e: "Kiểm phiếu chỉ cần tổng chính xác → đồng hình cộng; PHE cộng (Paillier) nhanh, gọn — bảng so sánh trong slide ghi ứng dụng của PHE là “CryptDB, bầu cử điện tử”; nếu cần FHE thì BFV/BGV (exact). CKKS cho kết quả gần đúng → không phù hợp đếm phiếu." },
     { q: "Muốn huấn luyện/suy luận mô hình Machine Learning trên dữ liệu bệnh án đã mã hóa, nên dùng lược đồ nào?",
       o: ["CKKS", "BGV", "Paillier", "Goldwasser–Micali"],
       a: 0, e: "ML làm việc với số thực, chấp nhận sai số nhỏ, nhiều phép nhân ma trận → CKKS (ví dụ hồi quy logistic iDASH 2017, CryptoNets, HE cho Transformer)." },

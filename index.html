@@ -43,7 +43,7 @@
 
 <div class="shell" id="top">
   <aside class="toc" aria-label="Mục lục">
-    <h4>Lý thuyết cô giảng</h4>
+    <h4>Lý thuyết cô giảng <span class="weight">số câu ước lượng</span></h4>
     <a href="#ch1">1 · Kiến trúc bảo mật <span class="weight">~5</span></a>
     <a href="#ch2">2 · Định danh & Xác thực <span class="weight">~5</span></a>
     <a href="#ch3">3 · Mật mã học <span class="weight">~5</span></a>
@@ -369,8 +369,9 @@ Malice giả Alice với Bob: (3') M(A) → B : {NA, Alice}KB
                           (6') B → M(A) : {NA, NB}KA   → Malice chuyển cho Alice
                           (7)  A → M : {NB}KM        (Alice vô tình làm “oracle”)
                           (7') M(A) → B : {NB}KB
-Bob tin đang chia sẻ NA, NB với Alice. Bản sửa (refined) dùng chữ ký:
-1. A → B : {[NA, Alice]KA⁻¹}KB   2. B → A : {NA, [NB]KB⁻¹}KA   3. A → B : {[NB]KA⁻¹}KB</div>
+Bob tin đang chia sẻ NA, NB với Alice. Bản refined specification trong slide (ghi đúng ký hiệu slide):
+1. A → B : {[NA, Alice]KA}KB   2. B → A : {NA, [NB]KB}KA   3. A → B : {[NB]KA}KB
+(Slide không giải thích [ ]; theo cách hiểu thông dụng [M]KA là M kèm chữ ký của Alice.)</div>
       </div>
     </section>
 
@@ -889,7 +890,7 @@ SELECT HOM_SUM(Luong_enc) FROM NhanVien WHERE PhongBan_det = 0x7A3F…  -- serve
         <div class="table-wrap"><table>
           <thead><tr><th>Hệ thống</th><th>Cần</th><th>Chọn</th></tr></thead>
           <tbody>
-            <tr><td><b>E-voting</b> (kiểm phiếu)</td><td>Chỉ cộng phiếu 0/1, kết quả chính xác</td><td><b>Paillier</b> (PHE cộng, nhanh, đã dùng thực tế); nếu cần FHE → <b>BFV/BGV</b></td></tr>
+            <tr><td><b>E-voting</b> (kiểm phiếu)</td><td>Chỉ cộng phiếu 0/1, kết quả chính xác</td><td><b>PHE cộng</b> như Paillier (slide ghi ứng dụng của PHE là “CryptDB, bầu cử điện tử”); nếu cần FHE → <b>BFV/BGV</b> (chính xác), không dùng CKKS (gần đúng)</td></tr>
             <tr><td><b>Machine Learning</b> riêng tư (huấn luyện/suy luận, hồi quy logistic, LLM)</td><td>Số thực, nhiều phép nhân, chấp nhận sai số</td><td><b>CKKS</b></td></tr>
             <tr><td>SUM/AVG lương trên cloud (CryptDB)</td><td>Chỉ cộng</td><td><b>Paillier</b></td></tr>
             <tr><td>SUM(Luong × HeSo), phương sai, đa thức bậc thấp</td><td>Cộng + nhân, độ sâu nhỏ</td><td>SHE / leveled BFV-BGV (số nguyên) hoặc CKKS (số thực)</td></tr>

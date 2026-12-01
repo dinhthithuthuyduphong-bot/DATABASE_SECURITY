@@ -223,11 +223,11 @@
     var head = el("header", { "class": "qhead" });
     head.appendChild(el("div", { "class": "eyebrow" }, "Mô phỏng đề thi cuối kỳ · Bảo mật CSDL"));
     head.appendChild(el("h1", null, "Đề thi thử 50 câu trắc nghiệm"));
-    head.appendChild(el("p", { "class": "lead" }, "Cấu trúc bám theo lời cô dặn: 50 câu trắc nghiệm, trong đó chỉ 5 câu khó; rải đều qua 4 phần lý thuyết và 6 chủ đề thuyết trình. Differential Privacy và Homomorphic Encryption có nhiều câu hơn và có câu tính toán/vận dụng. Mỗi lần bấm “Tạo đề mới” sẽ ra một đề khác (câu tính toán sinh số liệu mới)."));
+    head.appendChild(el("p", { "class": "lead" }, "Theo lời cô dặn: 50 câu trắc nghiệm, chỉ 5 câu khó; rải đều qua 4 phần lý thuyết và 6 chủ đề thuyết trình. Differential Privacy và Homomorphic Encryption có nhiều câu hơn và có câu tính toán/vận dụng. Mỗi lần bấm “Tạo đề mới” sẽ ra một đề khác (câu tính toán sinh số liệu mới)."));
     var table = '<div class="table-wrap"><table><thead><tr><th>Phần</th><th class="num">Số câu</th></tr></thead><tbody>' +
       BLUEPRINT.map(function (r) { return "<tr><td>" + BANK[r[0]].short + '</td><td class="num">' + r[1] + "</td></tr>"; }).join("") +
       '<tr><td><b>Tổng</b> (5 câu khó: 2 DP, 2 HE, 1 phần khác)</td><td class="num"><b>50</b></td></tr></tbody></table></div>';
-    head.appendChild(el("details", null, "<summary>Xem ma trận đề</summary>" + table));
+    head.appendChild(el("details", null, "<summary>Xem ma trận đề (số câu từng phần là ước lượng, không phải con số chính thức của cô)</summary>" + table));
     var cfg = el("div", { "class": "controls" });
     cfg.innerHTML = '<label>Thời gian làm bài<select id="exam-time"><option value="45">45 phút</option><option value="60" selected>60 phút</option><option value="75">75 phút</option><option value="0">Không giới hạn</option></select></label>' +
       '<label>Thứ tự câu hỏi<select id="exam-order"><option value="mix" selected>Trộn ngẫu nhiên như đề thật</option><option value="ch">Theo thứ tự chương</option></select></label>';

@@ -25,7 +25,7 @@ Danh sách trang luyện tập: [Chương 1](quiz/ch1-security-architecture.html
   - **6 chủ đề thuyết trình (topic presentation)**: Biometrics, Continuous Authentication (~3–4 câu), Information Flow Control, Privacy-Preserving Federated Learning, **Differential Privacy**, **Homomorphic Encryption**. Mỗi chủ đề khoảng 3–4 câu, riêng **DP và HE nhiều hơn** và có câu **tính toán/vận dụng**.
 - **Không hỏi** phần paper presentation năm nay.
 
-Ma trận dùng cho đề thi thử: Ch1 5 · Ch2 5 · Ch3 5 · AC 3 · Biometrics 3 · CA 3 · IFC 4 · DFL 4 · **DP 9** · **HE 9** = 50 (5 câu khó: 2 DP, 2 HE, 1 phần khác).
+Ma trận **do mình ước lượng** cho đề thi thử (cô chỉ nói 50 câu, 5 câu khó, rải đều, DP/HE nhiều hơn, mỗi chủ đề khác ~3–4 câu; số câu từng phần dưới đây không phải con số của cô): Ch1 5 · Ch2 5 · Ch3 5 · AC 3 · Biometrics 3 · CA 3 · IFC 4 · DFL 4 · **DP 9** · **HE 9** = 50 (5 câu khó: 2 DP, 2 HE, 1 phần khác).
 
 ### Trọng tâm Homomorphic Encryption
 - Phân biệt **traditional HE (PHE)**: RSA, ElGamal (nhân), Paillier (cộng), Goldwasser–Micali (XOR) với **SHE** (giới hạn độ sâu, ví dụ BGN) và **FHE hiện đại**: **BGV, BFV** (số nguyên mod t, kết quả **chính xác**) và **CKKS** (số thực, kết quả **gần đúng**).
