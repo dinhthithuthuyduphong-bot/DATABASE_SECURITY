@@ -38,7 +38,7 @@ Link GitHub Pages: https://dinhthithuthuyduphong-bot.github.io/DATABASE_SECURITY
 
 Lời dặn trước đó của cô vẫn áp dụng: chỉ khoảng 5 câu khó, câu lạ thì suy luận logic, không hỏi paper presentation; DAC-MAC chỉ cần phân biệt **DAC = theo quyền**, **MAC = có gắn nhãn**. Đề thi thử đặt 5 câu khó ở DP, HE, Biometrics — đây là giả định của trang, cô không nói câu khó nằm ở phần nào.
 
-> **Phần 9 Security in Data Warehouse chưa có slide trong repo** — nội dung và câu hỏi đang viết từ kiến thức chuẩn. Nếu có slide, thêm vào `Presentations/` để cập nhật.
+> **Phần 9 Security in Data Warehouse không có slide** — nội dung và câu hỏi viết từ kiến thức chuẩn (đặc trưng kho dữ liệu, rủi ro, kỹ thuật inference control), tham chiếu sách số 3 của môn.
 
 ## Công thức cần thuộc
 
@@ -84,7 +84,7 @@ Lời dặn trước đó của cô vẫn áp dụng: chỉ khoảng 5 câu khó
 
 **Blockchain Security.** Lý do ra đời; hash chain → integrity, chữ ký → authentication, consensus → agreement, replication → availability, không có confidentiality; public/consortium/private; PoW/PoS/BFT; smart contract và The DAO; tấn công vào khóa, mã, validator (Mt. Gox, Ronin, 51%); trilemma.
 
-**Security in Data Warehouse** (chưa có slide). Inmon: subject-oriented, integrated, time-variant, non-volatile; ETL, OLAP, star schema; rủi ro tập trung dữ liệu, insider, suy diễn qua tổng hợp/drill-down; RBAC/row-level, inference control, masking, kiểm toán.
+**Security in Data Warehouse** (chưa có slide). Inmon: subject-oriented, integrated, time-variant, non-volatile; ETL, OLAP, star schema; rủi ro tập trung dữ liệu, insider, suy diễn qua tổng hợp/drill-down; RBAC/row-level, masking, kiểm toán; inference control: query set size restriction (k ≤ |tập| ≤ n − k), overlap control, cell suppression, auditing, data/output perturbation (swapping, DP).
 
 **Secure Multiparty Computation.** Bài toán triệu phú Yao; correctness & privacy; semi-honest vs malicious; honest majority (t < n/2) vs dishonest majority; Shamir secret sharing; Oblivious Transfer; garbled circuits; additive sharing, Beaver triple; PSI, PIR; trade-off.
 

@@ -988,7 +988,7 @@ SELECT HOM_SUM(Luong_enc) FROM NhanVien WHERE PhongBan_det = 0x7A3F…  -- serve
         <div class="row"><span class="pill">2 câu</span><a class="btn" href="quiz/dw-data-warehouse.html">Trắc nghiệm Data Warehouse →</a></div>
       </div>
       <div class="block">
-        <div class="note"><strong>Lưu ý nguồn</strong><p>Repo chưa có slide phần này nên nội dung dưới đây là kiến thức chuẩn. Nếu bạn có slide của nhóm trình bày, tải lên để mình cập nhật cho sát đề.</p></div>
+        <div class="note"><strong>Lưu ý nguồn</strong><p>Không có slide phần này. Nội dung là kiến thức chuẩn về bảo mật kho dữ liệu và kiểm soát suy diễn (sách tham khảo số 3 của môn, Gertz & Jajodia, có chương riêng về chủ đề này). Đề chỉ có 2 câu: nắm 4 đặc trưng, các rủi ro và bảng kỹ thuật inference control bên dưới.</p></div>
         <p><b>Data warehouse</b> (Inmon): <b>subject-oriented, integrated, time-variant, non-volatile</b> — gom dữ liệu từ nhiều hệ thống nguồn qua <b>ETL</b>, lưu lịch sử, chủ yếu đọc, phục vụ phân tích <b>OLAP</b> (roll-up, drill-down, slice, dice) trên mô hình star schema (fact table + dimension tables); data mart là tập con cho một phòng ban.</p>
         <div class="table-wrap"><table>
           <thead><tr><th>Rủi ro</th><th>Biện pháp</th></tr></thead>
@@ -1000,6 +1000,20 @@ SELECT HOM_SUM(Luong_enc) FROM NhanVien WHERE PhongBan_det = 0x7A3F…  -- serve
             <tr><td>Chính sách bảo mật của các nguồn khác nhau</td><td>Hợp nhất chính sách, theo dõi lineage, metadata bảo mật</td></tr>
           </tbody>
         </table></div>
+        <h3>Kiểm soát suy diễn (inference control) — trọng tâm của phần này</h3>
+        <p><b>Inference problem</b>: suy ra dữ liệu mật từ dữ liệu được phép xem. <b>Aggregation problem</b>: từng mục không nhạy cảm nhưng gộp lại thành nhạy cảm.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Kỹ thuật</th><th>Cách làm</th><th>Điểm yếu</th></tr></thead>
+          <tbody>
+            <tr><td>Query set size restriction</td><td>Chỉ trả lời khi k ≤ |tập| ≤ n − k (chặn cả tập quá lớn vì lấy phần bù)</td><td>Bị tracker attack: ghép truy vấn lớn rồi lấy hiệu</td></tr>
+            <tr><td>Query set overlap control</td><td>Từ chối truy vấn chồng lấn quá nhiều với truy vấn trước</td><td>Phải nhớ lịch sử từng người; thông đồng phá được</td></tr>
+            <tr><td>Cell suppression</td><td>Ẩn ô ít bản ghi (primary) và thêm ô khác (complementary)</td><td>Mất thông tin</td></tr>
+            <tr><td>Query auditing</td><td>Phân tích lịch sử, từ chối truy vấn làm lộ giá trị cá nhân</td><td>Tốn kém</td></tr>
+            <tr><td>Data perturbation</td><td>Sửa/hoán đổi dữ liệu (swapping — Census 2010)</td><td>Không có bảo đảm hình thức</td></tr>
+            <tr><td>Output perturbation</td><td>Thêm nhiễu vào kết quả — <b>Differential Privacy</b> (Census 2020)</td><td>Giảm độ chính xác, nhất là nhóm nhỏ</td></tr>
+          </tbody>
+        </table></div>
+        <div class="formula"><span class="lbl">Ví dụ</span>n = 100, k = 5 → chỉ trả lời truy vấn có 5 ≤ |tập| ≤ 95</div>
       </div>
     </section>
 
