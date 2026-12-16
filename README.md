@@ -4,38 +4,41 @@ Tài liệu ôn tập cho môn Bảo mật CSDL (TS. Nguyễn Thị Ái Thảo):
 
 ## Trang web ôn tập
 
+Link GitHub Pages: https://dinhthithuthuyduphong-bot.github.io/DATABASE_SECURITY/
+
 | File | Nội dung |
 |---|---|
-| [`index.html`](index.html) | **Lý thuyết** đầy đủ bằng tiếng Việt cho 10 phần thi, công thức giải thích từng ký hiệu, hình minh họa và ô tính toán tương tác (chmod, RSA, Bell-LaPadula, FAR/FRR, trust score, Laplace, privacy budget, randomized response, Paillier, BFV/BGV). Cuối trang có **bảng công thức tổng hợp**. |
-| [`quiz/`](quiz/) | 10 trang con, mỗi chương một trang: **trắc nghiệm lý thuyết** + **tự luận/bài tập**. Làm xong bấm **OK** → hiện đáp án và lời giải chi tiết. Trang DP, HE, Biometrics có câu tính toán sinh số liệu ngẫu nhiên mỗi lần làm lại. |
-| [`de-thi-thu.html`](de-thi-thu.html) | **Đề thi thử 50 câu** mô phỏng đúng mô tả của cô: 50 câu trắc nghiệm, 5 câu khó, rải đều các phần, DP/HE nhiều câu hơn; có đồng hồ, chấm điểm, thống kê theo phần, lời giải từng câu. Mỗi lần bấm “Tạo đề mới” ra một đề khác. |
-| `assets/` | CSS và JavaScript dùng chung (ngân hàng câu hỏi `bank-core.js`, `bank-topics.js`; engine `quiz.js`). |
+| [`index.html`](index.html) | **Lý thuyết** đầy đủ bằng tiếng Việt cho 12 phần thi, công thức giải thích từng ký hiệu, hình minh họa, ô tính toán tương tác, **bảng lộ trình ôn có lưu tiến độ** và **bảng công thức tổng hợp** (in ra được — đề cho mang tài liệu giấy). |
+| [`quiz/`](quiz/) | 13 trang **ngân hàng câu hỏi đầy đủ** (≈ 500 câu trắc nghiệm phủ mọi ý trong slide + câu tính toán sinh số liệu ngẫu nhiên) và tự luận. Bấm **OK** → hiện đáp án và lời giải chi tiết; bấm **Luyện lại các câu sai** để làm lại tới khi đúng hết. |
+| [`de-thi-thu.html`](de-thi-thu.html) | **Đề thi thử 50 câu / 70 phút** theo đúng số câu từng phần cô công bố; chấm điểm theo 12 phần, lời giải từng câu, mỗi lần một đề khác. |
+| `assets/` | CSS và JavaScript dùng chung (ngân hàng câu hỏi `bank-*.js`, engine `quiz.js`). |
 
-**Cách mở:** tải repo về (Code → Download ZIP) rồi mở `index.html` bằng trình duyệt. Hoặc bật GitHub Pages (Settings → Pages → Deploy from branch `main`, thư mục `/root`) để có link web.
-
-Danh sách trang luyện tập: [Chương 1](quiz/ch1-security-architecture.html) · [Chương 2](quiz/ch2-authentication.html) · [Chương 3](quiz/ch3-cryptography.html) · [Access Control](quiz/ac-access-control.html) · [Biometrics](quiz/bio-biometrics.html) · [Continuous Auth](quiz/ca-continuous-authentication.html) · [IFC](quiz/ifc-information-flow-control.html) · [Privacy-Preserving FL](quiz/dfl-federated-learning.html) · [Differential Privacy](quiz/dp-differential-privacy.html) · [Homomorphic Encryption](quiz/he-homomorphic-encryption.html)
+**Lộ trình ôn:** đọc lý thuyết từng phần → làm hết ngân hàng câu hỏi phần đó, luyện lại câu sai tới khi đúng hết → làm đề thi thử 50 câu trong 70 phút.
 
 ---
 
-## Cấu trúc đề thi (theo lời cô dặn)
+## Cấu trúc đề thi chính thức (thông báo của cô)
 
-- **50 câu, hoàn toàn trắc nghiệm**, chỉ **5 câu khó**. Câu lạ thì suy luận logic.
-- Nội dung rải đều qua:
-  - **4 phần lý thuyết cô giảng**: (1) Security/System Architecture, (2) Identification & Authentication, (3) Cryptography/Encryption, (4) Access Control — phần 4 cô chưa giảng nên hỏi rất đơn giản: chỉ cần phân biệt **DAC = điều khiển truy cập theo quyền** và **MAC = điều khiển truy cập có gắn nhãn**.
-  - **6 chủ đề thuyết trình (topic presentation)**: Biometrics, Continuous Authentication (~3–4 câu), Information Flow Control, Privacy-Preserving Federated Learning, **Differential Privacy**, **Homomorphic Encryption**. Mỗi chủ đề khoảng 3–4 câu, riêng **DP và HE nhiều hơn** và có câu **tính toán/vận dụng**.
-- **Không hỏi** phần paper presentation năm nay.
+**50 câu trắc nghiệm, 70 phút, được mang mọi tài liệu giấy vào phòng thi.**
 
-Ma trận **do mình ước lượng** cho đề thi thử (cô chỉ nói 50 câu, 5 câu khó, rải đều, DP/HE nhiều hơn, mỗi chủ đề khác ~3–4 câu; số câu từng phần dưới đây không phải con số của cô): Ch1 5 · Ch2 5 · Ch3 5 · AC 3 · Biometrics 3 · CA 3 · IFC 4 · DFL 4 · **DP 9** · **HE 9** = 50 (5 câu khó: 2 DP, 2 HE, 1 phần khác).
+| # | Phần | Số câu | Trang luyện |
+|---|---|---|---|
+| 1 | Introduction (Security Architecture) | 8 | [Luyện](quiz/ch1-security-architecture.html) |
+| 2 | Cryptography | 6 | [Luyện](quiz/ch3-cryptography.html) |
+| 3 | Identification & Authentication (gồm Continuous Authentication) | 4 | [Chương 2](quiz/ch2-authentication.html) · [Continuous Auth](quiz/ca-continuous-authentication.html) |
+| 4 | DAC-MAC | 3 | [Luyện](quiz/ac-access-control.html) |
+| 5 | Blockchain | 2 | [Luyện](quiz/bc-blockchain.html) |
+| 6 | Biometric Template Protection | 5 | [Luyện](quiz/bio-biometrics.html) |
+| 7 | Homomorphic Encryption | 5 | [Luyện](quiz/he-homomorphic-encryption.html) |
+| 8 | Federated Learning | 3 | [Luyện](quiz/dfl-federated-learning.html) |
+| 9 | Security in Data Warehouse | 2 | [Luyện](quiz/dw-data-warehouse.html) |
+| 10 | Differential Privacy | 7 | [Luyện](quiz/dp-differential-privacy.html) |
+| 11 | Secure Multiparty Computation | 1 | [Luyện](quiz/smc-multiparty-computation.html) |
+| 12 | Information Flow Control | 4 | [Luyện](quiz/ifc-information-flow-control.html) |
 
-### Trọng tâm Homomorphic Encryption
-- Phân biệt **traditional HE (PHE)**: RSA, ElGamal (nhân), Paillier (cộng), Goldwasser–Micali (XOR) với **SHE** (giới hạn độ sâu, ví dụ BGN) và **FHE hiện đại**: **BGV, BFV** (số nguyên mod t, kết quả **chính xác**) và **CKKS** (số thực, kết quả **gần đúng**).
-- **Chọn lược đồ cho hệ thống**: e-voting (chỉ cộng phiếu, cần chính xác) → Paillier hoặc BFV/BGV; **Machine Learning** riêng tư → **CKKS**; tiền/số dư cần chính xác → BFV/BGV; so khớp khuôn mặt (tích vô hướng số thực) → CKKS.
-- **Bootstrapping**: “làm mới” bản mã bằng cách đánh giá đồng hình mạch giải mã → giảm nhiễu để tính tiếp **không giới hạn** (biến SHE thành FHE, Gentry 2009); rất tốn thời gian.
-- Nhiễu (Ring-LWE), relinearization, modulus switching, rescaling (CKKS), leveled FHE, packing/SIMD, kháng lượng tử.
+Lời dặn trước đó của cô vẫn áp dụng: chỉ khoảng 5 câu khó, câu lạ thì suy luận logic, không hỏi paper presentation; DAC-MAC chỉ cần phân biệt **DAC = theo quyền**, **MAC = có gắn nhãn**. Đề thi thử đặt 5 câu khó ở DP, HE, Biometrics — đây là giả định của trang, cô không nói câu khó nằm ở phần nào.
 
-### Trọng tâm Differential Privacy
-- Ý nghĩa **ε** (nhỏ → riêng tư mạnh → nhiều nhiễu; chọn trước, không tính từ dữ liệu) và **δ** (khe hở xác suất rất nhỏ; δ = 0 là pure ε-DP).
-- Dạng bài: cho dataset có ràng buộc → tính **sensitivity** → dùng **Laplace mechanism** tính ε hoặc scale b.
+> **Phần 9 Security in Data Warehouse chưa có slide trong repo** — nội dung và câu hỏi đang viết từ kiến thức chuẩn. Nếu có slide, thêm vào `Presentations/` để cập nhật.
 
 ## Công thức cần thuộc
 
@@ -55,6 +58,9 @@ Ma trận **do mình ước lượng** cho đề thi thử (cô chỉ nói 50 c�
 | FAR / FRR | FAR = impostor có S ≥ τ / N_imp; FRR = genuine có S < τ / N_gen; EER khi FAR = FRR |
 | Continuous Auth | S = Σ wᵢ·Sᵢ − Penalty; R = 100 − S (< 30 xanh, 30–70 vàng, ≥ 70 đỏ) |
 | BLP / Biba | BLP: no read up, no write down · Biba: no read down, no write up |
+| Blockchain BFT | 2/3 phải đồng ý; PBFT chịu f node gian lận khi n ≥ 3f + 1 |
+| Shamir (t, n) | f(x) = S + a₁x + … + aₜ₋₁x^(t−1), S = f(0); cần ≥ t mảnh |
+| Additive / Beaver | [x + y] = [x] + [y]; [xy] = [w] + d[v] + e[u] + de, d = x − u, e = y − v |
 
 ## Tóm tắt từng phần
 
@@ -76,12 +82,18 @@ Ma trận **do mình ước lượng** cho đề thi thử (cô chỉ nói 50 c�
 
 **Differential Privacy.** Linkage attack (ZIP + ngày sinh + giới tính), k-anonymity và hai vết nứt, differencing & reconstruction attack (Dinur–Nissim); ε-DP, (ε, δ)-DP; sensitivity; Laplace, Gaussian; composition & privacy budget; post-processing; central vs local DP, randomized response; Census 2020 (ε = 19,61, accuracy ≠ utility).
 
+**Blockchain Security.** Lý do ra đời; hash chain → integrity, chữ ký → authentication, consensus → agreement, replication → availability, không có confidentiality; public/consortium/private; PoW/PoS/BFT; smart contract và The DAO; tấn công vào khóa, mã, validator (Mt. Gox, Ronin, 51%); trilemma.
+
+**Security in Data Warehouse** (chưa có slide). Inmon: subject-oriented, integrated, time-variant, non-volatile; ETL, OLAP, star schema; rủi ro tập trung dữ liệu, insider, suy diễn qua tổng hợp/drill-down; RBAC/row-level, inference control, masking, kiểm toán.
+
+**Secure Multiparty Computation.** Bài toán triệu phú Yao; correctness & privacy; semi-honest vs malicious; honest majority (t < n/2) vs dishonest majority; Shamir secret sharing; Oblivious Transfer; garbled circuits; additive sharing, Beaver triple; PSI, PIR; trade-off.
+
 **Homomorphic Encryption.** CSDL trên cloud & data in use; KeyGen/Enc/Eval/Dec; PHE/SHE/FHE; Paillier, RSA; nhiễu & bootstrapping; BGV/BFV vs CKKS; relinearization, modulus switching, rescaling; packing; chọn lược đồ cho e-voting, ML, ngân hàng; Ring-LWE và kháng lượng tử.
 
 ## Nguồn tài liệu trong repo
 
 - `Slides/`: Chương 1 Security Architecture, Chương 2 OS Security (Identification & Authentication), Chương 3 Cryptography.
-- `Presentations/`: 1. Biometric Template Protection · 2. Continuous Authentication · 3. Information Flow Control in LLM systems · 4. Privacy Preserving in DFL · 5. Differential Privacy · 6. Homomorphic Encryption.
+- `Presentations/`: 1. Biometric Template Protection · 2. Continuous Authentication · 3. Information Flow Control in LLM systems · 4. Privacy Preserving in DFL · 5. Differential Privacy · 6. Homomorphic Encryption · 7. Secure Multiparty Computation · 8. Blockchain Security.
 - File `Nội dung cô dặn cấu trúc và ôn tập đề thi.md`.
 
 ## REFERENCES

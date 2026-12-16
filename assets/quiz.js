@@ -2,8 +2,18 @@
 (function () {
   "use strict";
   var LETTERS = ["A", "B", "C", "D", "E", "F"];
-  var ORDER = ["ch1", "ch2", "ch3", "ac", "bio", "ca", "ifc", "dfl", "dp", "he"];
-  var SECTION = { ch1: "ch1", ch2: "ch2", ch3: "ch3", ac: "ac", bio: "bio", ca: "ca", ifc: "ifc", dfl: "dfl", dp: "dp", he: "he" };
+  var ORDER = ["ch1", "ch3", "ch2", "ca", "ac", "bc", "bio", "he", "dfl", "dw", "dp", "smc", "ifc"];
+  var SECTION = { ch1: "ch1", ch2: "ch2", ch3: "ch3", ac: "ac", bio: "bio", ca: "ca", ifc: "ifc", dfl: "dfl", dp: "dp", he: "he", bc: "bc", dw: "dw", smc: "smc" };
+  /* Cấu trúc đề chính thức cô công bố: [nhãn, các ngân hàng dùng, số câu]. */
+  var BLUEPRINT = [
+    ["1. Introduction", ["ch1"], 8], ["2. Cryptography", ["ch3"], 6],
+    ["3. Identification & Authentication (gồm Continuous Auth)", ["ch2", "ca"], 4], ["4. DAC-MAC", ["ac"], 3],
+    ["5. Blockchain", ["bc"], 2], ["6. Biometric Template Protection", ["bio"], 5],
+    ["7. Homomorphic Encryption", ["he"], 5], ["8. Federated Learning", ["dfl"], 3],
+    ["9. Security in Data Warehouse", ["dw"], 2], ["10. Differential Privacy", ["dp"], 7],
+    ["11. Secure Multiparty Computation", ["smc"], 1], ["12. Information Flow Control", ["ifc"], 4]
+  ];
+  function store(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || "null"); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; } }
 
   /* ---------- Tiện ích ngẫu nhiên & định dạng số ---------- */
   var R = {
@@ -43,7 +53,7 @@
   function prepare(q, topic) {
     var idx = q.o.map(function (_, i) { return i; });
     if (!q.fx) idx = R.shuffle(idx);
-    return { topic: topic, q: q.q, o: idx.map(function (i) { return q.o[i]; }), a: idx.indexOf(q.a), e: q.e, h: !!q.h, c: !!q.c };
+    return { src: q, topic: topic, q: q.q, o: idx.map(function (i) { return q.o[i]; }), a: idx.indexOf(q.a), e: q.e, h: !!q.h, c: !!q.c };
   }
 
   function generated(topic) {
@@ -113,12 +123,12 @@
     var box = el("section", { "class": "scorebox", id: "score" });
     box.appendChild(el("div", { "class": "eyebrow" }, title || "Kết quả"));
     box.appendChild(el("div", { "class": "big" }, right + " / " + total + ' <span style="font-size:1.1rem;color:var(--muted)">· điểm ' + (Math.round(right / total * 100) / 10).toString().replace(".", ",") + " / 10</span>"));
-    var by = {};
-    items.forEach(function (it, i) { var k = it.topic; by[k] = by[k] || [0, 0]; by[k][1]++; if (results[i].ok) by[k][0]++; });
-    var keys = ORDER.filter(function (k) { return by[k]; });
+    var by = {}, keys = [];
+    items.forEach(function (it, i) { var k = it.grp || BANK[it.topic].short; if (!by[k]) { by[k] = [0, 0]; keys.push(k); } by[k][1]++; if (results[i].ok) by[k][0]++; });
+    if (items[0] && items[0].grp) keys = BLUEPRINT.map(function (r) { return r[0]; }).filter(function (k) { return by[k]; });
     if (keys.length > 1) {
       var bd = el("div", { "class": "breakdown" });
-      keys.forEach(function (k) { bd.appendChild(el("div", null, "<span>" + BANK[k].short + '</span><b class="num">' + by[k][0] + "/" + by[k][1] + "</b>")); });
+      keys.forEach(function (k) { bd.appendChild(el("div", { "class": by[k][0] < by[k][1] ? "weak" : "" }, "<span>" + k + '</span><b class="num">' + by[k][0] + "/" + by[k][1] + "</b>")); });
       box.appendChild(bd);
     }
     var hard = items.map(function (it, i) { return it.h ? results[i].ok : null; }).filter(function (x) { return x !== null; });
@@ -128,13 +138,16 @@
   }
 
   /* ---------- Trang luyện tập theo chương ---------- */
-  function renderTopic(topic, root) {
+  function renderTopic(topic, root, only) {
     var B = BANK[topic];
     document.title = B.short + " · Trắc nghiệm";
     root.innerHTML = "";
     var head = el("header", { "class": "qhead" });
-    head.appendChild(el("div", { "class": "eyebrow" }, "Luyện tập theo chương"));
+    head.appendChild(el("div", { "class": "eyebrow" }, only ? "Luyện lại các câu làm sai" : "Ngân hàng câu hỏi đầy đủ của phần này"));
     head.appendChild(el("h1", null, B.title));
+    if (B.noSlide) head.appendChild(el("div", { "class": "note" }, "<strong>Lưu ý nguồn</strong><p>Repo chưa có slide cho phần này; câu hỏi viết từ kiến thức chuẩn về chủ đề. Nếu có slide, hãy tải lên để cập nhật cho sát đề.</p>"));
+    var best = store("ds-best-" + topic);
+    if (best && !only) head.appendChild(el("p", { "class": "num", style: "color:var(--muted)" }, "Kết quả tốt nhất lần trước: " + best.r + "/" + best.t + "."));
     var statusLine = el("div", { "class": "statusbar" });
     head.appendChild(statusLine);
     head.appendChild(el("p", { "class": "lead" }, "Làm hết phần trắc nghiệm rồi bấm <b>OK – Nộp bài</b> để hiện đáp án và lời giải chi tiết. Phần tự luận: viết bài vào ô trống, bấm <b>OK</b> dưới mỗi câu để xem lời giải mẫu. Bấm <b>Làm đề mới</b> để trộn lại phương án" + (B.gen ? " và sinh câu tính toán với số liệu mới." : ".")));
@@ -143,8 +156,8 @@
 
     var scoreSlot = el("div"); root.appendChild(scoreSlot);
 
-    var items = B.mcq.map(function (q) { return prepare(q, topic); });
-    generated(topic).forEach(function (q) { items.push(prepare(q, topic)); });
+    var items = (only || B.mcq).map(function (q) { return prepare(q, topic); });
+    if (!only) generated(topic).forEach(function (q) { items.push(prepare(q, topic)); });
     var answered = {};
     function updateStatus() {
       statusLine.innerHTML = '<span class="num">' + items.length + " câu trắc nghiệm</span>·<span>" + B.essay.length + " câu tự luận</span>·<span class=\"num\">Đã làm " + Object.keys(answered).length + "/" + items.length + "</span>";
@@ -159,7 +172,8 @@
     var essaySec = el("section", { "class": "page", style: "padding:0;max-width:none" });
     essaySec.appendChild(el("h2", null, "Phần II · Tự luận / bài tập"));
     var revealers = [];
-    B.essay.forEach(function (es, i) {
+    if (only) essaySec.hidden = true;
+    (only ? [] : B.essay).forEach(function (es, i) {
       var box = el("article", { "class": "question essay" });
       box.appendChild(el("div", { "class": "qtop" }, '<span class="qno">Bài ' + (i + 1) + '.</span><span class="qtext">' + es.q + "</span>"));
       var ta = el("textarea", { id: "essay-" + topic + "-" + i, placeholder: "Viết bài làm của bạn ở đây…", "aria-label": "Bài làm câu tự luận " + (i + 1) });
@@ -183,37 +197,49 @@
     submit.addEventListener("click", function () {
       var res = items.map(function (it) { return gradeOne(it, false); });
       revealers.forEach(function (f) { f(); });
-      scoreSlot.innerHTML = ""; scoreSlot.appendChild(scoreBox(res, items, "Kết quả phần trắc nghiệm"));
+      scoreSlot.innerHTML = ""; var sb = scoreBox(res, items, "Kết quả phần trắc nghiệm"); scoreSlot.appendChild(sb);
       submit.disabled = true;
+      var right = res.filter(function (r) { return r.ok; }).length;
+      if (!only) { var prev = store("ds-best-" + topic); if (!prev || right / items.length > prev.r / prev.t) store("ds-best-" + topic, { r: right, t: items.length }); }
+      var wrong = items.filter(function (it, i) { return !res[i].ok; }).map(function (it) { return it.src; });
+      if (wrong.length) {
+        var rb = el("button", { "class": "btn primary", type: "button" }, "Luyện lại " + wrong.length + " câu sai");
+        rb.addEventListener("click", function () { renderTopic(topic, root, wrong); window.scrollTo(0, 0); });
+        sb.appendChild(el("div", { "class": "cta-row" })).appendChild(rb);
+      } else sb.appendChild(el("p", null, "Đúng hết — phần này đã sẵn sàng."));
       scoreSlot.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    again.addEventListener("click", function () { renderTopic(topic, root); window.scrollTo(0, 0); });
+    again.addEventListener("click", function () { renderTopic(topic, root, only); window.scrollTo(0, 0); });
   }
 
-  /* ---------- Đề thi thử 50 câu ---------- */
-  var BLUEPRINT = [
-    ["ch1", 5], ["ch2", 5], ["ch3", 5], ["ac", 3],
-    ["bio", 3], ["ca", 3], ["ifc", 4], ["dfl", 4], ["dp", 9], ["he", 9]
-  ];
-
+  /* ---------- Đề thi thử 50 câu theo cấu trúc chính thức ---------- */
   function buildExam() {
-    // 5 câu khó: 2 DP, 2 HE, 1 rơi ngẫu nhiên vào một chương khác.
-    var extra = R.pick(["ch1", "ch2", "ch3", "ac", "bio", "ca", "ifc", "dfl"]);
-    var hardNeed = { dp: 2, he: 2 }; hardNeed[extra] = 1;
-    var minCalc = { dp: 5, he: 3 };
+    // 5 câu khó (lời cô dặn ban đầu): 2 DP, 2 HE, 1 Biometrics — đây là giả định của trang, cô không nói phần nào.
+    var hardNeed = { dp: 2, he: 2, bio: 1 };
+    var minCalc = { dp: 4, he: 2, bio: 1 };
     var exam = [];
     BLUEPRINT.forEach(function (row) {
-      var t = row[0], n = row[1];
-      var pool = BANK[t].mcq.concat(generated(t)).map(function (q) { return prepare(q, t); });
-      var hard = R.shuffle(pool.filter(function (q) { return q.h; }));
-      var easy = R.shuffle(pool.filter(function (q) { return !q.h; }));
-      var take = hard.slice(0, hardNeed[t] || 0);
-      var need = n - take.length;
-      var calc = easy.filter(function (q) { return q.c; }), plain = easy.filter(function (q) { return !q.c; });
-      var c = Math.max(0, (minCalc[t] || 0) - take.filter(function (q) { return q.c; }).length);
-      var chosenCalc = calc.slice(0, Math.min(c, need));
-      var rest = R.shuffle(plain.concat(calc.slice(chosenCalc.length))).slice(0, need - chosenCalc.length);
-      exam = exam.concat(take, chosenCalc, rest);
+      var label = row[0], keys = row[1], n = row[2], picked = [];
+      if (keys.length > 1) {
+        // Identification & Authentication: 1–2 câu Continuous Auth, còn lại từ Chương 2.
+        var nca = R.pick([1, 2]);
+        var notHard = function (q) { return !q.h; };
+        picked = R.shuffle(BANK.ca.mcq.filter(notHard)).slice(0, nca).map(function (q) { return prepare(q, "ca"); })
+          .concat(R.shuffle(BANK.ch2.mcq.filter(notHard)).slice(0, n - nca).map(function (q) { return prepare(q, "ch2"); }));
+      } else {
+        var t = keys[0];
+        var pool = BANK[t].mcq.concat(generated(t)).map(function (q) { return prepare(q, t); });
+        var hard = R.shuffle(pool.filter(function (q) { return q.h; }));
+        var easy = R.shuffle(pool.filter(function (q) { return !q.h; }));
+        var take = hard.slice(0, hardNeed[t] || 0), need = n - take.length;
+        var calc = easy.filter(function (q) { return q.c; }), plain = easy.filter(function (q) { return !q.c; });
+        var c = Math.max(0, (minCalc[t] || 0) - take.filter(function (q) { return q.c; }).length);
+        var chosenCalc = calc.slice(0, Math.min(c, need));
+        var rest = R.shuffle(plain.concat(calc.slice(chosenCalc.length))).slice(0, need - chosenCalc.length);
+        picked = take.concat(chosenCalc, rest);
+      }
+      picked.forEach(function (q) { q.grp = label; });
+      exam = exam.concat(picked);
     });
     return exam;
   }
@@ -223,13 +249,13 @@
     var head = el("header", { "class": "qhead" });
     head.appendChild(el("div", { "class": "eyebrow" }, "Mô phỏng đề thi cuối kỳ · Bảo mật CSDL"));
     head.appendChild(el("h1", null, "Đề thi thử 50 câu trắc nghiệm"));
-    head.appendChild(el("p", { "class": "lead" }, "Theo lời cô dặn: 50 câu trắc nghiệm, chỉ 5 câu khó; rải đều qua 4 phần lý thuyết và 6 chủ đề thuyết trình. Differential Privacy và Homomorphic Encryption có nhiều câu hơn và có câu tính toán/vận dụng. Mỗi lần bấm “Tạo đề mới” sẽ ra một đề khác (câu tính toán sinh số liệu mới)."));
+    head.appendChild(el("p", { "class": "lead" }, "Theo cấu trúc chính thức cô công bố: 50 câu trắc nghiệm trong 70 phút, được mang mọi tài liệu giấy vào phòng thi. Số câu từng phần đúng như thông báo của cô. Nên luyện hết ngân hàng câu hỏi từng phần trước khi làm đề này. Mỗi lần “Tạo đề mới” ra một đề khác (câu tính toán sinh số liệu mới)."));
     var table = '<div class="table-wrap"><table><thead><tr><th>Phần</th><th class="num">Số câu</th></tr></thead><tbody>' +
-      BLUEPRINT.map(function (r) { return "<tr><td>" + BANK[r[0]].short + '</td><td class="num">' + r[1] + "</td></tr>"; }).join("") +
-      '<tr><td><b>Tổng</b> (5 câu khó: 2 DP, 2 HE, 1 phần khác)</td><td class="num"><b>50</b></td></tr></tbody></table></div>';
-    head.appendChild(el("details", null, "<summary>Xem ma trận đề (số câu từng phần là ước lượng, không phải con số chính thức của cô)</summary>" + table));
+      BLUEPRINT.map(function (r) { return "<tr><td>" + r[0] + '</td><td class="num">' + r[2] + "</td></tr>"; }).join("") +
+      '<tr><td><b>Tổng</b> — trang này đặt 5 câu khó (2 DP, 2 HE, 1 Biometrics); việc phân bổ câu khó là giả định</td><td class="num"><b>50</b></td></tr></tbody></table></div>';
+    head.appendChild(el("details", null, "<summary>Xem ma trận đề (theo thông báo chính thức của cô)</summary>" + table));
     var cfg = el("div", { "class": "controls" });
-    cfg.innerHTML = '<label>Thời gian làm bài<select id="exam-time"><option value="45">45 phút</option><option value="60" selected>60 phút</option><option value="75">75 phút</option><option value="0">Không giới hạn</option></select></label>' +
+    cfg.innerHTML = '<label>Thời gian làm bài<select id="exam-time"><option value="70" selected>70 phút (như đề thật)</option><option value="60">60 phút</option><option value="90">90 phút</option><option value="0">Không giới hạn</option></select></label>' +
       '<label>Thứ tự câu hỏi<select id="exam-order"><option value="mix" selected>Trộn ngẫu nhiên như đề thật</option><option value="ch">Theo thứ tự chương</option></select></label>';
     head.appendChild(cfg);
     var startRow = el("div", { "class": "cta-row" });
@@ -308,5 +334,5 @@
     newBtn.addEventListener("click", function () { if (tick) clearInterval(tick); start(work, minutes, order); window.scrollTo(0, 0); });
   }
 
-  window.QZ = { R: R, renderTopic: renderTopic, renderExam: renderExam, ORDER: ORDER };
+  window.QZ = { R: R, renderTopic: renderTopic, renderExam: renderExam, ORDER: ORDER, BLUEPRINT: BLUEPRINT, store: store };
 })();
