@@ -109,6 +109,12 @@
         <h2 id="ch1-t">Kiến trúc bảo mật (Security Architecture)</h2>
         <div class="row"><span class="pill hot">8 câu</span><span class="pill">Khái niệm</span><a class="btn" href="quiz/ch1-security-architecture.html">Trắc nghiệm + tự luận Chương 1 →</a></div>
       </div>
+      <div class="learn">
+        <div class="story"><span class="story-lbl">Bắt đầu từ chuyện đời thường</span><p>Hãy tưởng tượng bạn quản lý <b>tiệm vàng của gia đình</b>. Thứ quý nhất là vàng trong két. Bạn lo ba chuyện: (1) người lạ không được <i>nhìn</i> sổ sách và két, (2) không ai được <i>đổi</i> số liệu trong sổ hay tráo vàng, (3) khi khách tới, tiệm phải <i>mở cửa</i> bán được. Để làm vậy bạn dùng nhiều lớp: cửa cuốn, camera, bảo vệ, két sắt, sổ ghi ai đã mở két. Một công ty với cơ sở dữ liệu (CSDL) cũng y hệt — chỉ là “vàng” giờ là <b>dữ liệu</b>.</p></div>
+        <h3 class="learn-h">Từng bước hiểu</h3>
+        <ol class="steps"><li><b class="step-t">Dữ liệu là tài sản</b><span>Trong công ty, thứ cần bảo vệ (asset) là dữ liệu: lương, hồ sơ khách, giao dịch. Dữ liệu nằm trong một <b>hệ thống thông tin</b> gồm 6 thứ: dữ liệu, quy trình, phần cứng, phần mềm, mạng và con người. Phần mềm quản lý CSDL gọi là <b>DBMS</b> (như MySQL, Oracle).</span></li><li><b class="step-t">Ba mục tiêu C·I·A</b><span>Ba nỗi lo của tiệm vàng chính là ba mục tiêu bảo mật: <b>Confidentiality</b> (bí mật — người lạ không xem được), <b>Integrity</b> (toàn vẹn — không ai sửa lén, dữ liệu luôn đúng), <b>Availability</b> (sẵn sàng — người được phép luôn dùng được). Mọi câu hỏi tình huống chỉ cần hỏi: dữ liệu bị <i>xem</i>, bị <i>sửa</i>, hay <i>không dùng được</i>?</span></li><li><b class="step-t">Bảo vệ nhiều lớp</b><span>Như tiệm vàng có cửa, camera, két, mỗi “cửa” để chạm vào dữ liệu gọi là một <b>access point</b>: con người, ứng dụng, mạng, hệ điều hành, DBMS, file dữ liệu, chính dữ liệu. Càng vào trong cửa càng hẹp. Mạng là cửa nhạy cảm nhất. Nguyên tắc: thu hẹp cửa vào dữ liệu thì giảm rủi ro.</span></li><li><b class="step-t">Từ lỗ hổng tới sự cố</b><span>Cửa sau quên lắp khóa là một <b>gap</b> (chỗ thiếu bảo mật) — một <b>vulnerability</b> (điểm yếu). Vì có điểm yếu nên có <b>threat</b> (nguy cơ bị tấn công). Biết cửa hỏng mà vẫn để đó là <b>risk</b>. Khi trộm vào thật là <b>breach</b> (sự cố).</span></li><li><b class="step-t">Kiến trúc & biện pháp</b><span>Tập hợp mọi lớp bảo vệ (chính sách, con người, thiết bị phát hiện, giám sát, kiểm toán) gọi là <b>Information Security Architecture</b>. Các biện pháp chính: kiểm soát truy cập, mã hóa, chống suy diễn (inference control), kiểm soát luồng (flow control), sao lưu, diệt virus, firewall, yếu tố con người.</span></li></ol>
+      </div>
+      <h3 class="deep-h">Đi sâu — chi tiết để làm bài</h3>
 
       <div class="block">
         <h3>1.1 Hệ thống thông tin và DBMS</h3>
@@ -208,87 +214,8 @@
         </div>
         <p>Phương pháp luận bảo mật CSDL đi song song với SDLC: <b>Identification → Assessment → Design → Implementation → Evaluation → Auditing</b> (Planning, Analysis, Design, Coding, Testing, Maintenance).</p>
       </div>
+      <div class="keys"><span class="story-lbl">Từ khóa cần nắm</span><dl><div><dt>C.I.A</dt><dd>Confidentiality – Integrity – Availability</dd></div><div><dt>Asset</dt><dd>Thứ cần bảo vệ (dữ liệu)</dd></div><div><dt>DBMS</dt><dd>Tập chương trình quản lý CSDL</dd></div><div><dt>Access point</dt><dd>“Cửa” để chạm tới dữ liệu; Network nhạy cảm nhất</dd></div><div><dt>Gap → Vulnerability → Threat → Risk → Breach</dt><dd>Thiếu bảo mật → điểm yếu → nguy cơ → biết mà để ngỏ → sự cố</dd></div><div><dt>Inconsistent / redundant data</dt><dd>Dữ liệu trùng lặp, bản sao không khớp — lỗi toàn vẹn do không chuẩn hóa</dd></div><div><dt>Information Security Architecture</dt><dd>Mô hình bảo vệ tài sản logic & vật lý ở mọi tầng</dd></div><div><dt>Inference control / Flow control</dt><dd>Chống suy ra dữ liệu mật / chống thông tin chảy tới nơi không được phép</dd></div><div><dt>Methodology</dt><dd>Identification → Assessment → Design → Implementation → Evaluation → Auditing</dd></div></dl></div>
     </section>
-
-    <!-- ===================== CHƯƠNG 2 ===================== -->
-    <section class="chapter" id="ch2" aria-labelledby="ch2-t">
-      <div class="chapter-head">
-        <span class="tag">Phần 3 · Identification & Authentication (Chương 2, slide “OSS”)</span>
-        <h2 id="ch2-t">Định danh & Xác thực (Identification & Authentication)</h2>
-        <div class="row"><span class="pill">4 câu (gồm cả Continuous Auth)</span><span class="pill">Khái niệm + chmod</span><a class="btn" href="quiz/ch2-authentication.html">Trắc nghiệm + tự luận Chương 2 →</a></div>
-      </div>
-
-      <div class="block">
-        <h3>2.1 Ba bước: định danh → xác thực → phân quyền</h3>
-        <figure>
-          <svg viewBox="0 0 640 120" role="img" aria-label="Identification, Authentication, Authorization">
-            <rect x="10" y="25" width="180" height="70" rx="10" class="s-surface st-line"/>
-            <rect x="230" y="25" width="180" height="70" rx="10" class="s-accent-soft st-accent"/>
-            <rect x="450" y="25" width="180" height="70" rx="10" class="s-surface st-line"/>
-            <path d="M192 60h34M412 60h34" class="st-fg" stroke-width="2" marker-end="url(#arr)"/>
-            <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-accent"/></marker></defs>
-            <text x="100" y="55" text-anchor="middle" font-weight="700">Identification</text><text x="100" y="77" text-anchor="middle" font-size="12" class="muted">“Tôi là an.nguyen”</text>
-            <text x="320" y="55" text-anchor="middle" font-weight="700">Authentication</text><text x="320" y="77" text-anchor="middle" font-size="12" class="muted">Chứng minh: mật khẩu, OTP…</text>
-            <text x="540" y="55" text-anchor="middle" font-weight="700">Authorization</text><text x="540" y="77" text-anchor="middle" font-size="12" class="muted">Được làm gì?</text>
-          </svg>
-          <figcaption>Authorization không được thực hiện cho tới khi người dùng đã được xác thực; nó xử lý privileges và rights.</figcaption>
-        </figure>
-        <div class="grid-2">
-          <div class="card"><h4>Type I · thứ bạn biết</h4><p>Mật khẩu, PIN, câu hỏi bí mật.</p></div>
-          <div class="card"><h4>Type II · thứ bạn có</h4><p>Smart card, thẻ từ, token OTP, điện thoại.</p></div>
-          <div class="card"><h4>Type III · thứ thuộc về bạn</h4><p>Vân tay, khuôn mặt, mống mắt (sinh trắc).</p></div>
-        </div>
-        <div class="note tip"><strong>MFA</strong><p>Đa yếu tố nghĩa là <b>khác nhóm</b>. Mật khẩu + PIN vẫn là một yếu tố (cùng “biết”). Mật khẩu + vân tay mới là hai yếu tố.</p></div>
-      </div>
-
-      <div class="block">
-        <h3>2.2 Hệ điều hành — “tòa nhà ngân hàng” bao quanh CSDL</h3>
-        <p>Hệ điều hành là tập chương trình cho phép người dùng vận hành phần cứng, gồm 3 lớp (phần cứng – OS – phần mềm). OS bị chiếm thì CSDL cũng bị đe dọa. Mô hình của slide: <b>tòa nhà ngân hàng = OS, két sắt = CSDL, tiền = dữ liệu</b>. Môi trường bảo mật OS có 3 thành phần dùng làm điểm truy cập vào CSDL: <b>Services</b> (thành phần chính: xác thực, truy cập từ xa, quản trị, password policy), <b>Files</b> (file permission, file sharing), <b>Memory</b> (bị phần mềm viết kém làm hỏng → ngừng dùng hoặc vá).</p>
-      </div>
-
-      <div class="block">
-        <h3>2.3 Các phương thức xác thực</h3>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Phương thức</th><th>Ý chính cần nhớ</th></tr></thead>
-          <tbody>
-            <tr><td>Physical authentication</td><td>Vào cửa vật lý: thẻ từ, sinh trắc</td></tr>
-            <tr><td>Digital certificate</td><td>“Hộ chiếu số” định danh người giữ chứng chỉ</td></tr>
-            <tr><td>Digital token</td><td>Thiết bị nhỏ hiện số duy nhất, dùng kèm PIN, mỗi lần một mật khẩu khác</td></tr>
-            <tr><td>Digital card (smart card)</td><td>Giống thẻ tín dụng nhưng dùng mạch điện tử thay dải từ</td></tr>
-            <tr><td><b>Kerberos</b></td><td>MIT phát triển, dùng <b>ticket</b></td></tr>
-            <tr><td><b>LDAP</b></td><td>Đại học Michigan; thư mục tập trung (user, password, danh bạ, khóa); đọc nhanh, không hợp dữ liệu hay thay đổi</td></tr>
-            <tr><td><b>NTLM</b></td><td>Microsoft; <b>challenge/response</b></td></tr>
-            <tr><td><b>PKI</b></td><td>Người dùng giữ private key; bên xác thực giữ public key</td></tr>
-            <tr><td><b>RADIUS</b></td><td>Xác thực tập trung cho thiết bị mạng</td></tr>
-            <tr><td>SSL</td><td>Truyền thông tin xác thực đã mã hóa</td></tr>
-            <tr><td><b>SRP</b></td><td>Không lưu mật khẩu cục bộ; chống brute force và dictionary attack</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-
-      <div class="block">
-        <h3>2.4 Password policy và quản trị người dùng</h3>
-        <p>Mật khẩu là <b>tuyến phòng thủ đầu tiên</b>. Dictionary attack thử các từ và hoán vị trong từ điển. Chính sách tốt phải khớp sứ mệnh công ty và áp dụng ở mọi cấp. Best practices: <b>password aging, reuse, history, encryption, storage & protection, complexity, logon retries</b>, single sign-on.</p>
-        <p>Quản trị người dùng: đặt tên nhất quán; luôn đặt mật khẩu và buộc đổi ở lần đăng nhập đầu; không dùng mật khẩu mặc định; khóa tài khoản không dùng; cấp quyền theo từng host, không cấp cho mọi máy; dùng ssh, scp, Secure FTP; cô lập hệ thống sau khi bị xâm nhập; kiểm toán ngẫu nhiên.</p>
-        <p>File: FTP gửi username/password dạng rõ → dùng Secure FTP, tách thư mục upload (chỉ ghi) và download (chỉ đọc). Chia sẻ file P2P nguy hiểm (mã độc, adware, quyền riêng tư, bản quyền). Email: không đặt mail server cùng máy chứa dữ liệu nhạy cảm, không công khai chi tiết kỹ thuật.</p>
-      </div>
-
-      <div class="block">
-        <h3>2.5 Quyền file UNIX/Linux và chmod</h3>
-        <p>Ba nhóm: <b>owner – group – others</b>, mỗi nhóm có <code>rwx</code>. Mỗi chữ số trong <code>chmod</code> là tổng:</p>
-        <div class="formula"><span class="lbl">Công thức</span>chữ số = 4·r + 2·w + 1·x &nbsp;&nbsp;→&nbsp;&nbsp; 7 = rwx, 6 = rw-, 5 = r-x, 4 = r--, 0 = ---</div>
-        <div class="widget" id="w-chmod">
-          <h4>Thử tính chmod</h4>
-          <div class="perm-grid">
-            <div><b>Owner</b><div class="chk"><label><input type="checkbox" data-p="0" data-v="4" checked>r</label><label><input type="checkbox" data-p="0" data-v="2" checked>w</label><label><input type="checkbox" data-p="0" data-v="1" checked>x</label></div></div>
-            <div><b>Group</b><div class="chk"><label><input type="checkbox" data-p="1" data-v="4" checked>r</label><label><input type="checkbox" data-p="1" data-v="2">w</label><label><input type="checkbox" data-p="1" data-v="1" checked>x</label></div></div>
-            <div><b>Others</b><div class="chk"><label><input type="checkbox" data-p="2" data-v="4" checked>r</label><label><input type="checkbox" data-p="2" data-v="2">w</label><label><input type="checkbox" data-p="2" data-v="1">x</label></div></div>
-          </div>
-          <div class="out" id="chmod-out"></div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===================== CHƯƠNG 3 ===================== -->
     <section class="chapter" id="ch3" aria-labelledby="ch3-t">
       <div class="chapter-head">
@@ -296,6 +223,12 @@
         <h2 id="ch3-t">Mật mã học & Giao thức trao đổi khóa</h2>
         <div class="row"><span class="pill hot">6 câu</span><span class="pill">Có thể có câu khó về giao thức</span><a class="btn" href="quiz/ch3-cryptography.html">Trắc nghiệm + tự luận Chương 3 →</a></div>
       </div>
+      <div class="learn">
+        <div class="story"><span class="story-lbl">Bắt đầu từ chuyện đời thường</span><p>Hai bạn chuyền giấy trong lớp nhưng sợ người ngồi giữa đọc trộm. Họ thống nhất trước: “dịch mỗi chữ cái lên 3 vị trí” (A→D, B→E). Người ở giữa chỉ thấy chữ vô nghĩa. Đó là <b>mã hóa</b>, và quy tắc “dịch 3” là <b>khóa</b>. Nhưng nếu hai bạn chưa từng gặp nhau thì làm sao thống nhất khóa mà người giữa không nghe được? Và làm sao biết tờ giấy đúng là của bạn mình chứ không phải ai đó giả mạo? Cả chương xoay quanh hai câu hỏi đó.</p></div>
+        <h3 class="learn-h">Từng bước hiểu</h3>
+        <ol class="steps"><li><b class="step-t">Bản rõ, bản mã, khóa</b><span>Thông điệp đọc được là <b>plaintext</b>; sau khi mã hóa là <b>ciphertext</b>. Thuật toán mã + giải gọi là <b>cryptosystem</b>; cả hai đều cần <b>khóa</b>.</span></li><li><b class="step-t">Một khóa chung — mã đối xứng</b><span>Nếu dùng <b>cùng một khóa</b> để khóa và mở (như ổ khóa có một chìa, hai người mỗi người giữ bản sao) thì gọi là <b>đối xứng</b>: DES, 3DES, AES. Nhanh, nhưng khó trao chìa an toàn cho nhau.</span></li><li><b class="step-t">Hai khóa — mã khóa công khai</b><span>Giải pháp: hộp thư có khe. Ai cũng bỏ thư vào được (<b>public key</b>), chỉ chủ hộp có chìa mở (<b>private key</b>). Đây là mã <b>bất đối xứng</b> như RSA. Thực tế (TLS) dùng kết hợp: khóa công khai để gửi một khóa chung, khóa chung để mã dữ liệu — gọi là <b>hybrid</b>.</span></li><li><b class="step-t">Chữ ký số</b><span>Làm ngược lại: chủ nhân “khóa” tài liệu bằng private key, ai cũng mở kiểm tra bằng public key. Mở được tức là chính chủ ký và nội dung không bị sửa → <b>xác thực, toàn vẹn, chống chối bỏ</b> (nhưng không giữ bí mật). Để tin public key đúng là của Bob, một bên uy tín (<b>CA</b>) ký vào “giấy tờ” chứa public key — gọi là <b>chứng chỉ số</b>, hệ thống đó là <b>PKI</b>.</span></li><li><b class="step-t">Giao thức và kẻ tấn công</b><span>Trao khóa qua mạng cần một kịch bản gửi – nhận (<b>giao thức</b>). Ta giả định kẻ xấu Malice rất mạnh (<b>Dolev-Yao</b>): đọc, chặn, giả mạo mọi tin nhắn, nhưng không phá được mã khi thiếu khóa. Các giao thức lần lượt bị phá rồi được vá: thêm kiểm tra toàn vẹn (chống sửa tin), thêm số ngẫu nhiên dùng một lần <b>nonce</b> hoặc <b>timestamp</b> (chống phát lại khóa cũ — <b>replay</b>).</span></li></ol>
+      </div>
+      <h3 class="deep-h">Đi sâu — chi tiết để làm bài</h3>
 
       <div class="block">
         <h3>3.1 Khái niệm nền</h3>
@@ -385,8 +318,133 @@ Bob tin đang chia sẻ NA, NB với Alice. Bản refined specification trong sl
 1. A → B : {[NA, Alice]KA}KB   2. B → A : {NA, [NB]KB}KA   3. A → B : {[NB]KA}KB
 (Slide không giải thích [ ]; theo cách hiểu thông dụng [M]KA là M kèm chữ ký của Alice.)</div>
       </div>
+      <div class="keys"><span class="story-lbl">Từ khóa cần nắm</span><dl><div><dt>Symmetric / Asymmetric</dt><dd>Một khóa chung (DES, AES) / cặp public–private (RSA)</dd></div><div><dt>DES · 3DES · AES</dt><dd>DES khối 64, khóa 56 bit · c = E_k3(D_k2(E_k1(m))) · Rijndael 128/192/256</dd></div><div><dt>Hybrid scheme</dt><dd>Công khai để mã khóa, đối xứng để mã dữ liệu (TLS/SSL)</dd></div><div><dt>Digital signature</dt><dd>Ký bằng private, kiểm bằng public: authentication, integrity, non-repudiation</dd></div><div><dt>Certificate · CA · PKI</dt><dd>Giấy chứng nhận public key do CA ký</dd></div><div><dt>Dolev-Yao</dt><dd>Malice đọc/giả mạo mọi tin, không phá được mã</dd></div><div><dt>Nonce · Timestamp</dt><dd>Số dùng một lần / dấu thời gian chống replay; |Clock − T| < Δt1 + Δt2</dd></div><div><dt>Needham-Schroeder</dt><dd>Giao thức challenge-response 1978 và các tấn công của nó</dd></div></dl></div>
     </section>
+    <!-- ===================== CHƯƠNG 2 ===================== -->
+    <section class="chapter" id="ch2" aria-labelledby="ch2-t">
+      <div class="chapter-head">
+        <span class="tag">Phần 3 · Identification & Authentication (Chương 2, slide “OSS”)</span>
+        <h2 id="ch2-t">Định danh & Xác thực (Identification & Authentication)</h2>
+        <div class="row"><span class="pill">4 câu (gồm cả Continuous Auth)</span><span class="pill">Khái niệm + chmod</span><a class="btn" href="quiz/ch2-authentication.html">Trắc nghiệm + tự luận Chương 2 →</a></div>
+      </div>
+      <div class="learn">
+        <div class="story"><span class="story-lbl">Bắt đầu từ chuyện đời thường</span><p>Bạn tới chung cư thăm bạn. Bảo vệ hỏi “Anh là ai?” — bạn nói tên (<b>khai báo</b>). Bảo vệ đòi xem căn cước để <b>kiểm tra</b> bạn đúng là người đó. Sau đó bảo vệ chỉ cho bạn lên tầng 5, không được vào phòng kỹ thuật (<b>phân quyền</b>). Máy tính và CSDL làm đúng ba bước này mỗi khi bạn đăng nhập.</p></div>
+        <h3 class="learn-h">Từng bước hiểu</h3>
+        <ol class="steps"><li><b class="step-t">Khai báo – kiểm tra – phân quyền</b><span><b>Identification</b>: khai báo mình là ai (username). <b>Authentication</b>: chứng minh điều đó. <b>Authorization</b>: được làm gì. Luôn theo thứ tự này — chưa xác thực thì không phân quyền.</span></li><li><b class="step-t">Chứng minh bằng gì?</b><span>Ba loại bằng chứng: thứ bạn <b>biết</b> (mật khẩu, PIN), thứ bạn <b>có</b> (thẻ, điện thoại nhận OTP), thứ bạn <b>là</b> (vân tay, khuôn mặt). Dùng hai loại <b>khác nhau</b> mới là xác thực đa yếu tố (MFA).</span></li><li><b class="step-t">Hệ điều hành là tòa nhà</b><span>CSDL (két sắt) nằm trong hệ điều hành (tòa nhà ngân hàng). Ai vào được hệ điều hành thì đã tới gần két. Vì vậy phải bảo vệ dịch vụ (đăng nhập, truy cập từ xa), file (quyền đọc/ghi) và bộ nhớ.</span></li><li><b class="step-t">Các “người gác cổng” số</b><span>Thay vì mỗi máy tự kiểm tra, công ty dùng dịch vụ xác thực tập trung: Kerberos (vé), LDAP (danh bạ), NTLM (hỏi–đáp), RADIUS (thiết bị mạng), PKI (cặp khóa), SRP (không lưu mật khẩu).</span></li><li><b class="step-t">Mật khẩu và quyền file</b><span>Mật khẩu là tuyến phòng thủ đầu tiên → cần chính sách: độ phức tạp, hết hạn, lịch sử, khóa sau nhiều lần sai. Quyền file trên Linux viết bằng ba chữ số: r = 4, w = 2, x = 1 cho chủ, nhóm, người khác (ví dụ 754).</span></li></ol>
+      </div>
+      <h3 class="deep-h">Đi sâu — chi tiết để làm bài</h3>
 
+      <div class="block">
+        <h3>2.1 Ba bước: định danh → xác thực → phân quyền</h3>
+        <figure>
+          <svg viewBox="0 0 640 120" role="img" aria-label="Identification, Authentication, Authorization">
+            <rect x="10" y="25" width="180" height="70" rx="10" class="s-surface st-line"/>
+            <rect x="230" y="25" width="180" height="70" rx="10" class="s-accent-soft st-accent"/>
+            <rect x="450" y="25" width="180" height="70" rx="10" class="s-surface st-line"/>
+            <path d="M192 60h34M412 60h34" class="st-fg" stroke-width="2" marker-end="url(#arr)"/>
+            <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-accent"/></marker></defs>
+            <text x="100" y="55" text-anchor="middle" font-weight="700">Identification</text><text x="100" y="77" text-anchor="middle" font-size="12" class="muted">“Tôi là an.nguyen”</text>
+            <text x="320" y="55" text-anchor="middle" font-weight="700">Authentication</text><text x="320" y="77" text-anchor="middle" font-size="12" class="muted">Chứng minh: mật khẩu, OTP…</text>
+            <text x="540" y="55" text-anchor="middle" font-weight="700">Authorization</text><text x="540" y="77" text-anchor="middle" font-size="12" class="muted">Được làm gì?</text>
+          </svg>
+          <figcaption>Authorization không được thực hiện cho tới khi người dùng đã được xác thực; nó xử lý privileges và rights.</figcaption>
+        </figure>
+        <div class="grid-2">
+          <div class="card"><h4>Type I · thứ bạn biết</h4><p>Mật khẩu, PIN, câu hỏi bí mật.</p></div>
+          <div class="card"><h4>Type II · thứ bạn có</h4><p>Smart card, thẻ từ, token OTP, điện thoại.</p></div>
+          <div class="card"><h4>Type III · thứ thuộc về bạn</h4><p>Vân tay, khuôn mặt, mống mắt (sinh trắc).</p></div>
+        </div>
+        <div class="note tip"><strong>MFA</strong><p>Đa yếu tố nghĩa là <b>khác nhóm</b>. Mật khẩu + PIN vẫn là một yếu tố (cùng “biết”). Mật khẩu + vân tay mới là hai yếu tố.</p></div>
+      </div>
+
+      <div class="block">
+        <h3>2.2 Hệ điều hành — “tòa nhà ngân hàng” bao quanh CSDL</h3>
+        <p>Hệ điều hành là tập chương trình cho phép người dùng vận hành phần cứng, gồm 3 lớp (phần cứng – OS – phần mềm). OS bị chiếm thì CSDL cũng bị đe dọa. Mô hình của slide: <b>tòa nhà ngân hàng = OS, két sắt = CSDL, tiền = dữ liệu</b>. Môi trường bảo mật OS có 3 thành phần dùng làm điểm truy cập vào CSDL: <b>Services</b> (thành phần chính: xác thực, truy cập từ xa, quản trị, password policy), <b>Files</b> (file permission, file sharing), <b>Memory</b> (bị phần mềm viết kém làm hỏng → ngừng dùng hoặc vá).</p>
+      </div>
+
+      <div class="block">
+        <h3>2.3 Các phương thức xác thực</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Phương thức</th><th>Ý chính cần nhớ</th></tr></thead>
+          <tbody>
+            <tr><td>Physical authentication</td><td>Vào cửa vật lý: thẻ từ, sinh trắc</td></tr>
+            <tr><td>Digital certificate</td><td>“Hộ chiếu số” định danh người giữ chứng chỉ</td></tr>
+            <tr><td>Digital token</td><td>Thiết bị nhỏ hiện số duy nhất, dùng kèm PIN, mỗi lần một mật khẩu khác</td></tr>
+            <tr><td>Digital card (smart card)</td><td>Giống thẻ tín dụng nhưng dùng mạch điện tử thay dải từ</td></tr>
+            <tr><td><b>Kerberos</b></td><td>MIT phát triển, dùng <b>ticket</b></td></tr>
+            <tr><td><b>LDAP</b></td><td>Đại học Michigan; thư mục tập trung (user, password, danh bạ, khóa); đọc nhanh, không hợp dữ liệu hay thay đổi</td></tr>
+            <tr><td><b>NTLM</b></td><td>Microsoft; <b>challenge/response</b></td></tr>
+            <tr><td><b>PKI</b></td><td>Người dùng giữ private key; bên xác thực giữ public key</td></tr>
+            <tr><td><b>RADIUS</b></td><td>Xác thực tập trung cho thiết bị mạng</td></tr>
+            <tr><td>SSL</td><td>Truyền thông tin xác thực đã mã hóa</td></tr>
+            <tr><td><b>SRP</b></td><td>Không lưu mật khẩu cục bộ; chống brute force và dictionary attack</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="block">
+        <h3>2.4 Password policy và quản trị người dùng</h3>
+        <p>Mật khẩu là <b>tuyến phòng thủ đầu tiên</b>. Dictionary attack thử các từ và hoán vị trong từ điển. Chính sách tốt phải khớp sứ mệnh công ty và áp dụng ở mọi cấp. Best practices: <b>password aging, reuse, history, encryption, storage & protection, complexity, logon retries</b>, single sign-on.</p>
+        <p>Quản trị người dùng: đặt tên nhất quán; luôn đặt mật khẩu và buộc đổi ở lần đăng nhập đầu; không dùng mật khẩu mặc định; khóa tài khoản không dùng; cấp quyền theo từng host, không cấp cho mọi máy; dùng ssh, scp, Secure FTP; cô lập hệ thống sau khi bị xâm nhập; kiểm toán ngẫu nhiên.</p>
+        <p>File: FTP gửi username/password dạng rõ → dùng Secure FTP, tách thư mục upload (chỉ ghi) và download (chỉ đọc). Chia sẻ file P2P nguy hiểm (mã độc, adware, quyền riêng tư, bản quyền). Email: không đặt mail server cùng máy chứa dữ liệu nhạy cảm, không công khai chi tiết kỹ thuật.</p>
+      </div>
+
+      <div class="block">
+        <h3>2.5 Quyền file UNIX/Linux và chmod</h3>
+        <p>Ba nhóm: <b>owner – group – others</b>, mỗi nhóm có <code>rwx</code>. Mỗi chữ số trong <code>chmod</code> là tổng:</p>
+        <div class="formula"><span class="lbl">Công thức</span>chữ số = 4·r + 2·w + 1·x &nbsp;&nbsp;→&nbsp;&nbsp; 7 = rwx, 6 = rw-, 5 = r-x, 4 = r--, 0 = ---</div>
+        <div class="widget" id="w-chmod">
+          <h4>Thử tính chmod</h4>
+          <div class="perm-grid">
+            <div><b>Owner</b><div class="chk"><label><input type="checkbox" data-p="0" data-v="4" checked>r</label><label><input type="checkbox" data-p="0" data-v="2" checked>w</label><label><input type="checkbox" data-p="0" data-v="1" checked>x</label></div></div>
+            <div><b>Group</b><div class="chk"><label><input type="checkbox" data-p="1" data-v="4" checked>r</label><label><input type="checkbox" data-p="1" data-v="2">w</label><label><input type="checkbox" data-p="1" data-v="1" checked>x</label></div></div>
+            <div><b>Others</b><div class="chk"><label><input type="checkbox" data-p="2" data-v="4" checked>r</label><label><input type="checkbox" data-p="2" data-v="2">w</label><label><input type="checkbox" data-p="2" data-v="1">x</label></div></div>
+          </div>
+          <div class="out" id="chmod-out"></div>
+        </div>
+      </div>
+      <div class="keys"><span class="story-lbl">Từ khóa cần nắm</span><dl><div><dt>Identification → Authentication → Authorization</dt><dd>Khai báo → chứng minh → được làm gì</dd></div><div><dt>Type I / II / III</dt><dd>Biết / có / là</dd></div><div><dt>MFA</dt><dd>Ít nhất hai loại yếu tố khác nhau</dd></div><div><dt>Kerberos · LDAP · NTLM · RADIUS · SRP · PKI</dt><dd>Ticket · thư mục · challenge-response · thiết bị mạng · không lưu mật khẩu · cặp khóa</dd></div><div><dt>Password policy</dt><dd>Aging, history, complexity, logon retries, SSO</dd></div><div><dt>chmod</dt><dd>r=4 w=2 x=1, owner–group–others</dd></div><div><dt>OS security environment</dt><dd>Services, files, memory</dd></div></dl></div>
+    </section>
+    <!-- ===================== CONTINUOUS AUTH ===================== -->
+    <section class="chapter" id="ca" aria-labelledby="ca-t">
+      <div class="chapter-head">
+        <span class="tag">Phần 3 (tiếp) · Chủ đề thuyết trình</span>
+        <h2 id="ca-t">Continuous Authentication — xác thực liên tục</h2>
+        <div class="row"><span class="pill">Thuộc phần 3 (4 câu chung với Chương 2)</span><a class="btn" href="quiz/ca-continuous-authentication.html">Trắc nghiệm + tự luận CA →</a></div>
+      </div>
+      <div class="learn">
+        <div class="story"><span class="story-lbl">Bắt đầu từ chuyện đời thường</span><p>Bạn mở khóa điện thoại bằng vân tay rồi đặt lên bàn đi lấy nước. Em bạn cầm lên đọc tin nhắn — điện thoại không hề biết người cầm đã đổi. Ngân hàng cũng vậy: bạn đăng nhập xong, kẻ gian cướp phiên và chuyển tiền. Vấn đề là hệ thống chỉ kiểm tra <b>một lần</b> lúc mở cửa.</p></div>
+        <h3 class="learn-h">Từng bước hiểu</h3>
+        <ol class="steps"><li><b class="step-t">Kiểm tra liên tục</b><span><b>Continuous Authentication</b>: trong suốt phiên, hệ thống âm thầm kiểm tra người đang dùng có còn là chủ tài khoản không — không bắt bạn nhập lại mật khẩu.</span></li><li><b class="step-t">Nhìn vào thói quen</b><span>Mỗi người gõ phím, cầm máy, vuốt màn hình theo kiểu riêng: thời gian giữ phím (<b>dwell time</b>), thời gian chuyển phím (<b>flight time</b>), dáng đi… Đó là <b>sinh trắc hành vi</b>. Thêm ngữ cảnh (ở đâu, giờ nào, mạng nào) và tình trạng thiết bị.</span></li><li><b class="step-t">Điểm tin cậy</b><span>Các tín hiệu được cộng thành <b>trust score</b> S; rủi ro R = 100 − S. Rủi ro thấp: dùng bình thường; trung bình: theo dõi kỹ hơn, hạn chế thao tác nhạy cảm; cao: khóa và yêu cầu xác thực lại (<b>step-up</b>).</span></li><li><b class="step-t">Zero Trust</b><span>Triết lý đằng sau: “không bao giờ tin mặc định, luôn kiểm tra” (<b>Zero Trust</b>). Đổi lại: lo quyền riêng tư, thói quen người dùng thay đổi (concept drift) và tốn pin/CPU.</span></li></ol>
+      </div>
+      <h3 class="deep-h">Đi sâu — chi tiết để làm bài</h3>
+      <div class="block">
+        <p>Xác thực truyền thống chỉ kiểm tra <b>một lần</b> lúc đăng nhập (point-in-time) rồi tin mặc định suốt phiên → không phát hiện <b>session hijacking</b> (cướp cookie/token), máy để mở không khóa, còn bắt nhập OTP liên tục thì gây phiền. <b>Continuous Authentication</b> liên tục thu thập, phân tích, đánh giá rủi ro danh tính trong suốt phiên và tổng hợp thành <b>trust score</b> theo thời gian thực. Đây là lõi của <b>Zero Trust</b>: “Never trust, always verify”.</p>
+        <div class="grid-2">
+          <div class="card"><h4>Sinh trắc hành vi</h4><p>Keystroke dynamics: <b>dwell time</b> (giữ phím), <b>flight time</b> (chuyển phím), thói quen sửa lỗi; mouse dynamics; cử chỉ vuốt; dáng đi qua gia tốc kế.</p></div>
+          <div class="card"><h4>Sinh trắc sinh lý</h4><p>Khuôn mặt, vân tay, mống mắt; quét lại khi cần tăng tin cậy; chống giả mạo (liveness, PAD ISO 30107-3); FIDO2/WebAuthn.</p></div>
+          <div class="card"><h4>Ngữ cảnh & môi trường</h4><p>Vị trí, IP, mạng, giờ truy cập, loại và tốc độ thao tác; <b>impossible travel</b>.</p></div>
+          <div class="card"><h4>Trạng thái thiết bị</h4><p>Đã đăng ký, cập nhật, mã hóa? Root, thiếu bản vá → xác minh thêm hoặc chặn. Hỗ trợ quyết định nhưng không chứng minh danh tính.</p></div>
+        </div>
+        <div class="formula"><span class="lbl">Động cơ tính điểm rủi ro</span>S(t) = w<sub>b</sub>·S<sub>behav</sub> + w<sub>p</sub>·S<sub>phys</sub> + w<sub>c</sub>·S<sub>context</sub> − Penalty(t) &nbsp;&nbsp;·&nbsp;&nbsp; R(t) = 100 − S(t)</div>
+        <p>Vùng xanh R &lt; 30: giữ phiên. Vùng vàng 30 ≤ R &lt; 70: giám sát tăng cường, thu hẹp quyền nhạy cảm. Vùng đỏ R ≥ 70: khóa chức năng lõi, buộc <b>step-up authentication</b>. Điểm tin cậy tự phân rã khi người dùng ngừng thao tác lâu (decay).</p>
+        <div class="widget" id="w-ca">
+          <h4>Tính trust score và vùng rủi ro</h4>
+          <div class="controls">
+            <label>w_b (hành vi)<input type="number" id="ca-wb" value="0.5" step="0.05"></label>
+            <label>w_p (sinh lý)<input type="number" id="ca-wp" value="0.3" step="0.05"></label>
+            <label>w_c (ngữ cảnh)<input type="number" id="ca-wc" value="0.2" step="0.05"></label>
+            <label>S_behav<input type="number" id="ca-sb" value="40"></label>
+            <label>S_phys<input type="number" id="ca-sp" value="90"></label>
+            <label>S_context<input type="number" id="ca-sc" value="50"></label>
+            <label>Penalty<input type="number" id="ca-pen" value="10"></label>
+          </div>
+          <div class="out" id="ca-out"></div>
+        </div>
+        <p>ML hay dùng: One-Class SVM, Isolation Forest, Autoencoder (lỗi tái tạo vượt ngưỡng), LSTM/GRU, ensemble, online learning (chống concept drift). Đánh giá bằng FAR, FRR, EER (nhóm báo EER &lt; 2,5% bàn phím, &lt; 1,8% chuột; độ trễ &lt; 120 ms). Thách thức: <b>quyền riêng tư</b>, <b>concept drift</b> (người dùng ốm/mệt → FRR tăng), <b>tốn tài nguyên</b>. Ví dụ thực tế: Google BeyondCorp, BioCatch/NuData (ngân hàng), TypingDNA.</p>
+      </div>
+      <div class="keys"><span class="story-lbl">Từ khóa cần nắm</span><dl><div><dt>Continuous Authentication</dt><dd>Xác thực suốt phiên, chạy ngầm</dd></div><div><dt>Session hijacking</dt><dd>Cướp phiên sau khi đăng nhập</dd></div><div><dt>Behavioral biometrics</dt><dd>Nhịp gõ (dwell/flight time), chuột, dáng đi</dd></div><div><dt>Trust score · Risk = 100 − S</dt><dd>< 30 xanh, 30–70 vàng, ≥ 70 đỏ</dd></div><div><dt>Step-up authentication</dt><dd>Xác thực bổ sung khi rủi ro cao/thao tác nhạy cảm</dd></div><div><dt>Zero Trust</dt><dd>Never trust, always verify</dd></div><div><dt>Concept drift</dt><dd>Thói quen đổi → FRR tăng</dd></div><div><dt>FAR / FRR / EER</dt><dd>Chấp nhận sai / từ chối sai / điểm bằng nhau</dd></div></dl></div>
+    </section>
     <!-- ===================== ACCESS CONTROL ===================== -->
     <section class="chapter" id="ac" aria-labelledby="ac-t">
       <div class="chapter-head">
@@ -394,6 +452,12 @@ Bob tin đang chia sẻ NA, NB với Alice. Bản refined specification trong sl
         <h2 id="ac-t">Kiểm soát truy cập: DAC và MAC</h2>
         <div class="row"><span class="pill">3 câu, dễ</span><a class="btn" href="quiz/ac-access-control.html">Trắc nghiệm + tự luận Access Control →</a></div>
       </div>
+      <div class="learn">
+        <div class="story"><span class="story-lbl">Bắt đầu từ chuyện đời thường</span><p>Trong nhà bạn, chủ nhà tự quyết ai được cầm chìa khóa phòng nào và có thể đưa chìa cho người khác — đó là kiểu <b>theo quyền chủ sở hữu</b>. Trong doanh trại quân đội thì khác: mỗi tài liệu dán nhãn “Mật”, “Tối mật”; mỗi người có cấp độ được phép đọc; không ai, kể cả người viết, tự ý cho người khác xem — hệ thống quy định theo <b>nhãn</b>.</p></div>
+        <h3 class="learn-h">Từng bước hiểu</h3>
+        <ol class="steps"><li><b class="step-t">DAC — theo quyền</b><span><b>Discretionary Access Control</b>: chủ dữ liệu tự cấp và thu quyền (SQL: GRANT, REVOKE). Linh hoạt, phổ biến, nhưng người được đọc có thể sao chép rồi chia sẻ tiếp.</span></li><li><b class="step-t">MAC — theo nhãn</b><span><b>Mandatory Access Control</b>: dữ liệu có nhãn mức mật (Top Secret > Secret > Confidential > Unclassified), người dùng có mức được phép (clearance). Hệ thống so nhãn để cho hay không, người dùng không tự đổi được.</span></li><li><b class="step-t">Hai luật nổi tiếng</b><span>Bảo vệ bí mật (Bell-LaPadula): không đọc lên mức cao hơn mình, không ghi xuống mức thấp hơn (để tin mật không rơi xuống). Bảo vệ toàn vẹn (Biba): ngược lại.</span></li></ol>
+      </div>
+      <h3 class="deep-h">Đi sâu — chi tiết để làm bài</h3>
       <div class="block">
         <div class="note exam"><strong>Cô dặn</strong><p>Chỉ cần nắm ý tưởng khác biệt: <b>DAC là điều khiển truy cập theo quyền</b> (chủ sở hữu cấp quyền), <b>MAC là điều khiển truy cập có gắn nhãn</b> (hệ thống áp đặt theo nhãn bảo mật). Không hỏi sâu kỹ thuật.</p></div>
         <div class="table-wrap"><table>
@@ -422,8 +486,72 @@ Bob tin đang chia sẻ NA, NB với Alice. Bản refined specification trong sl
           <div class="out" id="blp-out"></div>
         </div>
       </div>
+      <div class="keys"><span class="story-lbl">Từ khóa cần nắm</span><dl><div><dt>DAC</dt><dd>Theo quyền — owner quyết, GRANT/REVOKE</dd></div><div><dt>MAC</dt><dd>Có gắn nhãn — hệ thống quyết</dd></div><div><dt>Classification / Clearance</dt><dd>Nhãn của dữ liệu / mức của người dùng</dd></div><div><dt>Bell-LaPadula</dt><dd>No read up, no write down</dd></div><div><dt>Biba</dt><dd>No read down, no write up</dd></div><div><dt>RBAC · Least privilege</dt><dd>Quyền theo vai trò · chỉ cấp tối thiểu</dd></div></dl></div>
     </section>
-
+    <!-- ===================== BLOCKCHAIN ===================== -->
+    <section class="chapter" id="bc" aria-labelledby="bc-t">
+      <div class="chapter-head">
+        <span class="tag">Phần 5 · Chủ đề thuyết trình Nhóm 8 (Presentations/8)</span>
+        <h2 id="bc-t">Blockchain Security</h2>
+        <div class="row"><span class="pill">2 câu</span><a class="btn" href="quiz/bc-blockchain.html">Trắc nghiệm Blockchain →</a></div>
+      </div>
+      <div class="learn">
+        <div class="story"><span class="story-lbl">Bắt đầu từ chuyện đời thường</span><p>Một nhóm bạn góp quỹ đi du lịch. Nếu chỉ một người giữ sổ thu chi thì cả nhóm phải tin người đó, và người đó có thể sửa sổ. Cách khác: <b>mỗi người giữ một bản sao sổ</b>, mỗi khoản chi mới phải được cả nhóm đồng ý rồi mọi người cùng ghi vào. Ai muốn sửa lén thì bản của họ sẽ khác bản của những người còn lại. Đó là ý tưởng của blockchain.</p></div>
+        <h3 class="learn-h">Từng bước hiểu</h3>
+        <ol class="steps"><li><b class="step-t">Sổ cái chung</b><span>Blockchain là một sổ ghi chép mà nhiều bên không tin nhau cùng giữ bản sao, không cần người trung gian.</span></li><li><b class="step-t">Chuỗi các trang sổ</b><span>Giao dịch được gom thành <b>khối</b>; mỗi khối ghi “dấu vân tay” (<b>hash</b>) của khối trước. Sửa một khối cũ thì dấu vân tay đổi, mọi khối sau không khớp nữa → bị phát hiện (<b>integrity</b>).</span></li><li><b class="step-t">Ai được ghi trang tiếp?</b><span>Cả mạng phải thống nhất (<b>consensus</b>): đua giải đố (Proof of Work – Bitcoin), bốc thăm theo số tiền đặt cọc (Proof of Stake – Ethereum), hoặc một nhóm biết nhau bỏ phiếu cần 2/3 đồng ý (BFT – Hyperledger).</span></li><li><b class="step-t">Bảo mật được và không được</b><span>Chữ ký số → biết ai tạo giao dịch; nhiều bản sao → luôn sẵn sàng. Nhưng <b>ai cũng đọc được</b> → không có bí mật. Các vụ mất tiền thật đến từ lộ khóa, lỗi smart contract, validator bị chiếm — không phải do mật mã bị phá.</span></li></ol>
+      </div>
+      <h3 class="deep-h">Đi sâu — chi tiết để làm bài</h3>
+      <div class="block">
+        <h3>Vì sao có blockchain</h3>
+        <p>Hiện nay một bên vận hành (ngân hàng, DBA) giữ bản ghi: phải tin họ, là điểm lỗi đơn, họ sửa được dữ liệu. Blockchain cho <b>các bên không tin nhau cùng giữ một bản ghi chung mà không ai sửa lén được</b>, không cần trung gian. Bitcoin không phát minh mật mã mới mà ghép các ý có sẵn: 1991 Haber & Stornetta (chuỗi tài liệu bằng hash), 1992 Dwork & Naor (proof of work), 1999 PBFT, 2008 Bitcoin, 2015 Ethereum (smart contract), 2022 Ethereum chuyển sang proof of stake. Bốn thế hệ: 1.0 tiền tệ (2008), 2.0 smart contract (2013), 3.0 ứng dụng phi tập trung trên mạng riêng (2015), 4.0 ứng dụng liên thông (2018). Ứng dụng: thanh toán, DeFi, chuỗi cung ứng, y tế, định danh số, hồ sơ công.</p>
+        <h3>Bốn cơ chế → bốn thuộc tính</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Cơ chế</th><th>Thuộc tính</th><th>Ý nghĩa</th></tr></thead>
+          <tbody>
+            <tr><td>Hash chain</td><td><b>Integrity</b></td><td>Mỗi khối chứa hash khối trước; sửa khối cũ làm gãy mọi khối sau</td></tr>
+            <tr><td>Digital signatures</td><td><b>Authentication</b></td><td>Chỉ chủ khóa mới duyệt được giao dịch</td></tr>
+            <tr><td>Consensus</td><td><b>Agreement</b></td><td>Mọi node chấp nhận cùng lịch sử, không double-spending</td></tr>
+            <tr><td>Replication</td><td><b>Availability</b></td><td>Nhiều bản sao, không điểm lỗi đơn</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note exam"><strong>Hay bị hỏi</strong><p>Blockchain <b>không</b> cung cấp confidentiality mặc định: mọi node đều đọc được dữ liệu. Sáu thành phần (hashing, decentralization, consensus → immutability, redundant storage, fraud prevention) cùng dẫn tới <b>data integrity</b>.</p></div>
+        <p>Thêm khối (Bitcoin): <b>Send</b> (ký, phát giao dịch) → <b>Check</b> (kiểm chữ ký, số dư) → <b>Bundle</b> (gom vào khối) → <b>Compete</b> (giải đố PoW) → <b>Accept</b>. Hai khối cùng lúc thì giữ chuỗi dài hơn; khoảng 10 phút một khối, coi là chắc chắn sau khoảng 6 khối (≈ 1 giờ). Block generator dựng <b>Merkle root</b> của các giao dịch rồi nối với hash khối trước.</p>
+        <h3>Loại blockchain và đồng thuận</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th></th><th>Public</th><th>Consortium</th><th>Private</th></tr></thead>
+          <tbody>
+            <tr><td>Ai tham gia</td><td>Bất kỳ ai</td><td>Tổ chức được duyệt</td><td>Một tổ chức</td></tr>
+            <tr><td>Tốc độ</td><td>Chậm</td><td>Nhanh</td><td>Nhanh nhất</td></tr>
+            <tr><td>Rủi ro chính</td><td>Kẻ tấn công chiếm đa số</td><td>Thành viên thông đồng</td><td>Chủ sở hữu viết lại dữ liệu</td></tr>
+            <tr><td>Ví dụ</td><td>Bitcoin, Ethereum</td><td>Hyperledger Fabric</td><td>Sổ cái nội bộ công ty</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th></th><th>Proof of Work</th><th>Proof of Stake</th><th>Voting (BFT)</th></tr></thead>
+          <tbody>
+            <tr><td>Cách làm</td><td>Thợ đào giải đố, ai thắng thêm khối</td><td>Validator khóa coin, chọn ngẫu nhiên theo stake</td><td>Nhóm đã biết bỏ phiếu, cần <b>2/3</b> đồng ý</td></tr>
+            <tr><td>Ưu</td><td>Ai cũng tham gia, kiểm chứng từ 2009</td><td>Ít năng lượng hơn PoW rất nhiều</td><td>Nhanh, khối chốt ngay</td></tr>
+            <tr><td>Nhược</td><td>Tốn năng lượng, chậm</td><td>Người giàu nhất có nhiều quyền</td><td>Chỉ cho nhóm nhỏ đã biết</td></tr>
+            <tr><td>Dùng bởi</td><td>Bitcoin</td><td>Ethereum</td><td>Hyperledger Fabric</td></tr>
+          </tbody>
+        </table></div>
+        <div class="formula"><span class="lbl">BFT (kiến thức chuẩn, khớp với “2/3 phải đồng ý”)</span>PBFT chịu được f node gian lận khi n ≥ 3f + 1 &nbsp;→&nbsp; f = ⌊(n − 1)/3⌋ &nbsp;·&nbsp; ví dụ n = 4 → f = 1; n = 7 → f = 2</div>
+        <p>Ba họ đồng thuận: compute-intensive (PoW), capability-based (stake, authority, elapsed time…), voting-based (BFT, CFT như Raft). Chọn người thêm khối: Bitcoin xổ số bằng sức tính; Ethereum validator ngẫu nhiên mỗi 12 giây theo stake; Algorand xổ số bí mật (kẻ tấn công không nhắm trước được); BFT nhóm cố định, leader luân phiên. Private network thêm CA và handshaking; hybrid thêm “constellation” (transaction manager + enclave).</p>
+        <h3>Smart contract, tấn công, thách thức</h3>
+        <p><b>Smart contract</b>: mã lưu trên chuỗi, tự chạy khi được gọi, mọi node chạy ra cùng kết quả, không sửa được sau khi triển khai. The DAO 2016: gửi tiền trước khi cập nhật số dư → rút lặp lại, mất ≈ 3,6 triệu ETH, Ethereum tách đôi.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Lớp</th><th>Tấn công</th><th>Phòng thủ</th></tr></thead>
+          <tbody>
+            <tr><td>Người dùng & ví</td><td>Private key bị đánh cắp, lừa đảo</td><td>Ví phần cứng, multi-signature</td></tr>
+            <tr><td>Smart contract</td><td>Lỗi lập trình rút cạn tiền</td><td>Kiểm toán mã, công cụ kiểm thử</td></tr>
+            <tr><td>Đồng thuận</td><td>51% attack viết lại lịch sử gần</td><td>Chờ thêm xác nhận</td></tr>
+            <tr><td>Mạng</td><td>Eclipse: cô lập node, đưa dữ liệu giả</td><td>Kết nối nhiều peer khác nhau</td></tr>
+          </tbody>
+        </table></div>
+        <p>Sự cố: Mt. Gox 2014 (≈ 850.000 BTC, quản lý khóa kém), The DAO 2016, Ethereum Classic 2020 (51%), Ronin bridge 2022 (≈ 625 triệu USD, mất 5/9 khóa validator) — <b>không vụ nào phá mật mã</b>; điểm yếu là khóa, mã và validator. Thách thức mở: scalability (Bitcoin vài giao dịch/giây), privacy, trilemma (khó cùng lúc phi tập trung – an toàn – nhanh), năng lượng, quản lý khóa (mất khóa không ai khôi phục). Kết luận: sổ cái an toàn không có nghĩa hệ thống an toàn.</p>
+      </div>
+      <div class="keys"><span class="story-lbl">Từ khóa cần nắm</span><dl><div><dt>Hash chain → Integrity</dt><dd>Sửa khối cũ làm gãy chuỗi</dd></div><div><dt>Digital signature → Authentication</dt><dd>Chỉ chủ khóa duyệt giao dịch</dd></div><div><dt>Consensus → Agreement</dt><dd>PoW / PoS / BFT (2/3)</dd></div><div><dt>Replication → Availability</dt><dd>Nhiều bản sao</dd></div><div><dt>Không có Confidentiality</dt><dd>Mọi node đọc được</dd></div><div><dt>Public / Consortium / Private</dt><dd>Ai cũng vào / tổ chức được duyệt / một tổ chức</dd></div><div><dt>Smart contract</dt><dd>Mã chạy trên chuỗi, không sửa được (The DAO)</dd></div><div><dt>51% · Eclipse</dt><dd>Chiếm đa số viết lại lịch sử · cô lập một node</dd></div></dl></div>
+    </section>
     <!-- ===================== BIOMETRICS ===================== -->
     <section class="chapter" id="bio" aria-labelledby="bio-t">
       <div class="chapter-head">
@@ -431,6 +559,12 @@ Bob tin đang chia sẻ NA, NB với Alice. Bản refined specification trong sl
         <h2 id="bio-t">Biometric Template Protection</h2>
         <div class="row"><span class="pill hot">5 câu</span><span class="pill">FAR/FRR có thể tính</span><a class="btn" href="quiz/bio-biometrics.html">Trắc nghiệm + tự luận Biometrics →</a></div>
       </div>
+      <div class="learn">
+        <div class="story"><span class="story-lbl">Bắt đầu từ chuyện đời thường</span><p>Mật khẩu bị lộ thì bạn đổi trong một phút. Nhưng nếu <b>vân tay</b> của bạn bị lộ? Bạn không thể đổi ngón tay. Vì vậy, khi ngân hàng lưu vân tay hay khuôn mặt của bạn, họ phải lưu sao cho kẻ trộm lấy được CSDL cũng không dùng được — mà ngân hàng vẫn nhận ra bạn mỗi lần đăng nhập.</p></div>
+        <h3 class="learn-h">Từng bước hiểu</h3>
+        <ol class="steps"><li><b class="step-t">Template</b><span>Hệ thống không lưu ảnh mà lưu bộ đặc trưng rút ra (<b>template</b>): điểm đặc trưng vân tay, mã mống mắt, vector khuôn mặt. Lần sau quét lại, so với template để ra <b>điểm giống nhau</b>.</span></li><li><b class="step-t">Không bao giờ giống hệt</b><span>Hai lần quét cùng ngón tay luôn hơi khác. Nên hệ thống đặt <b>ngưỡng</b>: đủ giống thì nhận. Ngưỡng cao → ít kẻ gian lọt (<b>FAR</b> thấp) nhưng hay từ chối nhầm chủ (<b>FRR</b> cao). Điểm FAR = FRR là <b>EER</b>.</span></li><li><b class="step-t">Vì sao không băm/mã hóa thường?</b><span>Băm biến hai ảnh “gần giống” thành hai chuỗi khác hẳn → không so được. Mã hóa AES thì lúc so phải giải mã ra → server vẫn thấy template.</span></li><li><b class="step-t">Bốn yêu cầu</b><span>Template được bảo vệ phải: không đảo ngược ra vân tay (<b>irreversibility</b>), không liên kết được giữa ngân hàng và bệnh viện (<b>unlinkability</b>), bị lộ thì hủy và cấp lại được (<b>renewability</b>), vẫn nhận đúng người (<b>performance</b>).</span></li><li><b class="step-t">Các cách bảo vệ</b><span>Biến đổi template bằng khóa riêng (BioHashing, biến đổi không đảo ngược) — lộ thì đổi khóa như đổi thẻ ATM; gắn một khóa mật mã vào template (Fuzzy Commitment, Fuzzy Vault, Fuzzy Extractor); hoặc mã hóa đồng hình để so trên bản mã.</span></li></ol>
+      </div>
+      <h3 class="deep-h">Đi sâu — chi tiết để làm bài</h3>
       <div class="block">
         <h3>Vấn đề: template bị lộ thì sao?</h3>
         <p>Hệ thống sinh trắc lưu <b>template</b> — tập đặc trưng rút gọn: minutiae vân tay (x, y, θ, loại), IrisCode (chuỗi bit), embedding khuôn mặt 512 chiều. <b>Verification</b> là so 1:1, <b>identification</b> là tìm 1:N.</p>
@@ -472,107 +606,149 @@ Bob tin đang chia sẻ NA, NB với Alice. Bản refined specification trong sl
         <div class="formula"><span class="lbl">Fuzzy Vault — bậc 1</span>p(x) = 2x + 3 · điểm thật (1,5), (4,11), (6,15) trộn chaff · 2 điểm thật đủ nội suy lại p → khóa (2, 3)</div>
         <p>Kết quả thí nghiệm của nhóm (LFW + FaceNet): EER không bảo vệ 0,70%; BioHashing khóa bí mật 0,11%; <b>khóa bị lộ 0,97%</b> (tệ hơn không bảo vệ). CKKS: điểm cosine giống bản rõ tới 5 chữ số nhưng chậm ~144 lần, template lớn ~160 lần.</p>
       </div>
+      <div class="keys"><span class="story-lbl">Từ khóa cần nắm</span><dl><div><dt>Template</dt><dd>Đặc trưng sinh trắc được lưu</dd></div><div><dt>Verification 1:1 / Identification 1:N</dt><dd>Xác minh / tìm trong cả CSDL</dd></div><div><dt>FAR · FRR · EER · GAR</dt><dd>Chấp nhận sai · từ chối sai · FAR = FRR · 1 − FRR</dd></div><div><dt>ISO/IEC 24745</dt><dd>Irreversibility, Unlinkability, Renewability, Performance</dd></div><div><dt>Cancelable biometrics</dt><dd>BioHashing (token), Cartesian/Polar/Functional</dd></div><div><dt>Fuzzy Commitment / Vault / Extractor</dt><dd>XOR + ECC (IrisCode) / đa thức + chaff (minutiae) / sinh khóa từ sinh trắc</dd></div><div><dt>Stolen-token</dt><dd>Đánh giá khi khóa bị lộ</dd></div><div><dt>HE cho template</dt><dd>CKKS so tích vô hướng trên bản mã</dd></div></dl></div>
     </section>
-
-    <!-- ===================== CONTINUOUS AUTH ===================== -->
-    <section class="chapter" id="ca" aria-labelledby="ca-t">
+    <!-- ===================== HOMOMORPHIC ENCRYPTION ===================== -->
+    <section class="chapter" id="he" aria-labelledby="he-t">
       <div class="chapter-head">
-        <span class="tag">Phần 3 (tiếp) · Chủ đề thuyết trình</span>
-        <h2 id="ca-t">Continuous Authentication — xác thực liên tục</h2>
-        <div class="row"><span class="pill">Thuộc phần 3 (4 câu chung với Chương 2)</span><a class="btn" href="quiz/ca-continuous-authentication.html">Trắc nghiệm + tự luận CA →</a></div>
+        <span class="tag">Phần 7 · Chủ đề thuyết trình Nhóm G4</span>
+        <h2 id="he-t">Homomorphic Encryption — mã hóa đồng hình</h2>
+        <div class="row"><span class="pill hot">5 câu · vận dụng chọn lược đồ</span><a class="btn primary" href="quiz/he-homomorphic-encryption.html">Trắc nghiệm + bài tập HE →</a></div>
       </div>
-      <div class="block">
-        <p>Xác thực truyền thống chỉ kiểm tra <b>một lần</b> lúc đăng nhập (point-in-time) rồi tin mặc định suốt phiên → không phát hiện <b>session hijacking</b> (cướp cookie/token), máy để mở không khóa, còn bắt nhập OTP liên tục thì gây phiền. <b>Continuous Authentication</b> liên tục thu thập, phân tích, đánh giá rủi ro danh tính trong suốt phiên và tổng hợp thành <b>trust score</b> theo thời gian thực. Đây là lõi của <b>Zero Trust</b>: “Never trust, always verify”.</p>
-        <div class="grid-2">
-          <div class="card"><h4>Sinh trắc hành vi</h4><p>Keystroke dynamics: <b>dwell time</b> (giữ phím), <b>flight time</b> (chuyển phím), thói quen sửa lỗi; mouse dynamics; cử chỉ vuốt; dáng đi qua gia tốc kế.</p></div>
-          <div class="card"><h4>Sinh trắc sinh lý</h4><p>Khuôn mặt, vân tay, mống mắt; quét lại khi cần tăng tin cậy; chống giả mạo (liveness, PAD ISO 30107-3); FIDO2/WebAuthn.</p></div>
-          <div class="card"><h4>Ngữ cảnh & môi trường</h4><p>Vị trí, IP, mạng, giờ truy cập, loại và tốc độ thao tác; <b>impossible travel</b>.</p></div>
-          <div class="card"><h4>Trạng thái thiết bị</h4><p>Đã đăng ký, cập nhật, mã hóa? Root, thiếu bản vá → xác minh thêm hoặc chặn. Hỗ trợ quyết định nhưng không chứng minh danh tính.</p></div>
-        </div>
-        <div class="formula"><span class="lbl">Động cơ tính điểm rủi ro</span>S(t) = w<sub>b</sub>·S<sub>behav</sub> + w<sub>p</sub>·S<sub>phys</sub> + w<sub>c</sub>·S<sub>context</sub> − Penalty(t) &nbsp;&nbsp;·&nbsp;&nbsp; R(t) = 100 − S(t)</div>
-        <p>Vùng xanh R &lt; 30: giữ phiên. Vùng vàng 30 ≤ R &lt; 70: giám sát tăng cường, thu hẹp quyền nhạy cảm. Vùng đỏ R ≥ 70: khóa chức năng lõi, buộc <b>step-up authentication</b>. Điểm tin cậy tự phân rã khi người dùng ngừng thao tác lâu (decay).</p>
-        <div class="widget" id="w-ca">
-          <h4>Tính trust score và vùng rủi ro</h4>
-          <div class="controls">
-            <label>w_b (hành vi)<input type="number" id="ca-wb" value="0.5" step="0.05"></label>
-            <label>w_p (sinh lý)<input type="number" id="ca-wp" value="0.3" step="0.05"></label>
-            <label>w_c (ngữ cảnh)<input type="number" id="ca-wc" value="0.2" step="0.05"></label>
-            <label>S_behav<input type="number" id="ca-sb" value="40"></label>
-            <label>S_phys<input type="number" id="ca-sp" value="90"></label>
-            <label>S_context<input type="number" id="ca-sc" value="50"></label>
-            <label>Penalty<input type="number" id="ca-pen" value="10"></label>
-          </div>
-          <div class="out" id="ca-out"></div>
-        </div>
-        <p>ML hay dùng: One-Class SVM, Isolation Forest, Autoencoder (lỗi tái tạo vượt ngưỡng), LSTM/GRU, ensemble, online learning (chống concept drift). Đánh giá bằng FAR, FRR, EER (nhóm báo EER &lt; 2,5% bàn phím, &lt; 1,8% chuột; độ trễ &lt; 120 ms). Thách thức: <b>quyền riêng tư</b>, <b>concept drift</b> (người dùng ốm/mệt → FRR tăng), <b>tốn tài nguyên</b>. Ví dụ thực tế: Google BeyondCorp, BioCatch/NuData (ngân hàng), TypingDNA.</p>
+      <div class="learn">
+        <div class="story"><span class="story-lbl">Bắt đầu từ chuyện đời thường</span><p>Bạn thuê kế toán dịch vụ tính tổng lương công ty nhưng không muốn họ biết lương từng người. Giả sử có loại “hộp khóa thần kỳ”: bạn bỏ từng con số vào hộp khóa lại, kế toán <b>cộng các hộp với nhau mà không cần mở</b>, trả lại cho bạn một hộp; bạn mở ra thấy đúng tổng. Kế toán làm xong việc mà không biết con số nào. Đó là mã hóa đồng hình.</p></div>
+        <h3 class="learn-h">Từng bước hiểu</h3>
+        <ol class="steps"><li><b class="step-t">Bài toán dữ liệu trên cloud</b><span>Mã hóa khi lưu (TDE) và khi truyền (TLS) chưa đủ: lúc server tính toán vẫn phải giải mã ra RAM. Thiếu bảo vệ cho dữ liệu <b>đang được xử lý</b>.</span></li><li><b class="step-t">Tính trên bản mã</b><span><b>Homomorphic Encryption</b>: Dec(Enc(a) ⊛ Enc(b)) = a ∘ b. Client giữ khóa bí mật; server tính bằng khóa tính toán nhưng không đọc được.</span></li><li><b class="step-t">Loại cũ: chỉ một phép</b><span><b>PHE</b>: chỉ cộng (Paillier) hoặc chỉ nhân (RSA, ElGamal). Nhanh, đủ cho tính tổng như kiểm phiếu e-voting, CryptDB.</span></li><li><b class="step-t">Nhiễu và bootstrapping</b><span>Loại mới dựa trên lattice che bí mật bằng <b>nhiễu</b>. Mỗi phép tính làm nhiễu tăng (nhân tăng rất nhanh); quá ngưỡng thì giải mã sai. <b>SHE</b> chỉ tính được vài tầng nhân. <b>Bootstrapping</b> “làm sạch” nhiễu để tính tiếp không giới hạn → <b>FHE</b> (Gentry 2009), nhưng rất tốn thời gian.</span></li><li><b class="step-t">Chọn lược đồ FHE</b><span><b>BFV/BGV</b>: số nguyên, kết quả chính xác (tiền, phiếu bầu). <b>CKKS</b>: số thực, kết quả gần đúng (Machine Learning, thống kê). TFHE: phép trên bit, so sánh.</span></li></ol>
       </div>
-    </section>
+      <h3 class="deep-h">Đi sâu — chi tiết để làm bài</h3>
 
-    <!-- ===================== IFC ===================== -->
-    <section class="chapter" id="ifc" aria-labelledby="ifc-t">
-      <div class="chapter-head">
-        <span class="tag">Phần 12 · Chủ đề thuyết trình Nhóm G7</span>
-        <h2 id="ifc-t">Information Flow Control trong hệ thống LLM</h2>
-        <div class="row"><span class="pill">4 câu</span><a class="btn" href="quiz/ifc-information-flow-control.html">Trắc nghiệm + tự luận IFC →</a></div>
-      </div>
       <div class="block">
-        <h3>Vì sao có quyền truy cập là chưa đủ?</h3>
-        <p><b>Access control</b> hỏi: “chủ thể A có được đọc bản ghi B không?”. <b>IFC</b> hỏi tiếp: “sau khi đọc, bản sao hay kết quả phái sinh có được truyền tới người nhận tiếp theo không?”. Có quyền đọc dữ liệu gốc không có nghĩa là được phân phối mọi dữ liệu sinh ra từ nó. Hai thuộc tính: <b>confidentiality</b> (dữ liệu nhạy cảm không chảy tới đầu ra không được phép) và <b>integrity</b> (dữ liệu không tin cậy không được ngầm điều khiển hành động đặc quyền).</p>
-        <p><b>Confused deputy</b> (Hardy 1988): chương trình có đặc quyền hợp lệ bị lừa dùng đặc quyền đó sai ngữ cảnh. Trong LLM agent, prompt injection có thể kích hoạt confused deputy khi agent được cấp quyền rộng và chỉ dựa vào quyết định của LLM.</p>
+        <h3>1. Bài toán: CSDL trên cloud</h3>
+        <p>Bảng <code>NhanVien</code> đặt trên cloud (DBaaS: Amazon RDS, Azure SQL…). Admin nhà cung cấp, kẻ xâm nhập, bản sao lưu, và <b>RAM lúc xử lý truy vấn</b> đều có thể làm lộ dữ liệu (chi phí trung bình một vụ rò rỉ 2024: 4,88 triệu USD). Với mã hóa thường chỉ chọn được một: bí mật <i>hoặc</i> xử lý truy vấn.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Giải pháp</th><th>Khi lưu</th><th>Khi truyền</th><th>Khi xử lý</th></tr></thead>
+          <tbody>
+            <tr><td>TDE (encryption at rest)</td><td>✓</td><td>—</td><td>✗ giải mã vào RAM</td></tr>
+            <tr><td>TLS (in transit)</td><td>—</td><td>✓</td><td>✗ server thấy dữ liệu rõ</td></tr>
+            <tr><td>Tải về client giải mã</td><td>✓</td><td>✓</td><td>✗ tốn băng thông, mất lợi ích cloud</td></tr>
+            <tr><td><b>Homomorphic encryption</b></td><td>✓</td><td>✓</td><td><b>✓ data in use</b></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="block">
+        <h3>2. Định nghĩa và quy trình 4 bước</h3>
+        <div class="formula"><span class="lbl">Tính chất đồng hình</span>Dec( Enc(a) ⊛ Enc(b) ) = a ∘ b &nbsp;&nbsp; ví dụ Enc(25tr) ⊕ Enc(30tr) = Enc(55tr)</div>
         <figure>
-          <svg viewBox="0 0 640 170" role="img" aria-label="Luồng dữ liệu trong LLM agent với các điểm kiểm tra">
-            <rect x="10" y="20" width="130" height="56" rx="8" class="s-surface st-line"/><text x="75" y="44" text-anchor="middle" font-size="13" font-weight="700">Sources</text><text x="75" y="62" text-anchor="middle" font-size="11" class="muted">CSDL, RAG, email, tool</text>
-            <rect x="250" y="20" width="140" height="56" rx="8" class="s-accent-soft st-accent"/><text x="320" y="44" text-anchor="middle" font-size="13" font-weight="700">LLM / Planner</text><text x="320" y="62" text-anchor="middle" font-size="11" class="muted">ngữ cảnh mang nhãn</text>
-            <rect x="500" y="20" width="130" height="56" rx="8" class="s-surface st-line"/><text x="565" y="44" text-anchor="middle" font-size="13" font-weight="700">Sinks</text><text x="565" y="62" text-anchor="middle" font-size="11" class="muted">email ngoài, ghi DB, memory</text>
-            <path d="M142 48h104M392 48h104" class="st-fg" stroke-width="2" marker-end="url(#arr)"/>
-            <rect x="160" y="96" width="70" height="26" rx="13" class="s-formula-soft st-formula"/><text x="195" y="114" text-anchor="middle" font-size="12">gán nhãn</text>
-            <rect x="410" y="96" width="80" height="26" rx="13" class="s-formula-soft st-formula"/><text x="450" y="114" text-anchor="middle" font-size="12">kiểm tra</text>
-            <text x="320" y="155" text-anchor="middle" font-size="12" class="muted">Thực thi tại sink, nằm ngoài LLM — “bảo mật phải nằm ở hệ thống, không nằm trong prompt”</text>
+          <svg viewBox="0 0 640 110" role="img" aria-label="KeyGen, Enc, Eval, Dec">
+            <g font-size="13">
+              <rect x="5" y="20" width="140" height="62" rx="8" class="s-surface st-line"/><text x="75" y="44" text-anchor="middle" font-weight="700">1 · KeyGen</text><text x="75" y="64" text-anchor="middle" font-size="11" class="muted">pk, sk, evk — client giữ sk</text>
+              <rect x="165" y="20" width="140" height="62" rx="8" class="s-surface st-line"/><text x="235" y="44" text-anchor="middle" font-weight="700">2 · Enc (client)</text><text x="235" y="64" text-anchor="middle" font-size="11" class="muted">mã từng giá trị bằng pk</text>
+              <rect x="325" y="20" width="140" height="62" rx="8" class="s-accent-soft st-accent"/><text x="395" y="44" text-anchor="middle" font-weight="700">3 · Eval (server)</text><text x="395" y="64" text-anchor="middle" font-size="11" class="muted">tính trên bản mã bằng evk</text>
+              <rect x="485" y="20" width="150" height="62" rx="8" class="s-surface st-line"/><text x="560" y="44" text-anchor="middle" font-weight="700">4 · Dec (client)</text><text x="560" y="64" text-anchor="middle" font-size="11" class="muted">giải kết quả bằng sk</text>
+            </g>
+            <text x="320" y="104" text-anchor="middle" font-size="12" class="muted">Server tính được nhưng không bao giờ có sk → không đọc được dữ liệu</text>
           </svg>
         </figure>
+        <p>Truy vấn trên bản mã kiểu CryptDB: ứng dụng mã cột <code>Luong</code> bằng Paillier trước khi INSERT; cột <code>PhongBan</code> mã <b>tất định</b> để so sánh bằng; server viết lại <code>SUM(Luong)</code> thành phép nhân bản mã mod n² rồi trả một bản mã duy nhất.</p>
+        <div class="seq">SELECT SUM(Luong) FROM NhanVien WHERE PhongBan = 'IT'          -- ứng dụng
+SELECT HOM_SUM(Luong_enc) FROM NhanVien WHERE PhongBan_det = 0x7A3F…  -- server thực thi</div>
       </div>
-      <div class="block">
-        <h3>IFC cổ điển</h3>
-        <p>Gán <b>nhãn</b> cho dữ liệu, theo dõi nhãn khi dữ liệu di chuyển/biến đổi, và dùng chính sách quyết định hành động có an toàn không. Mô hình: <b>Bell-LaPadula</b> (bí mật), <b>Biba</b> (toàn vẹn), <b>Clark-Wilson</b> (toàn vẹn thương mại), Chinese Wall, Graham-Denning, HRU, Take-Grant, Goguen-Meseguer (noninterference).</p>
-        <div class="formula"><span class="lbl">Kết hợp nhãn (join) và điều kiện luồng</span>HIGH ⊔ LOW = HIGH &nbsp;·&nbsp; luồng x → y hợp lệ khi L(x) ⊑ L(y) &nbsp;·&nbsp; implicit flow: L(y<sub>mới</sub>) = L(y) ⊔ L(pc)</div>
-        <div class="seq">// Explicit flow — JSFlow chặn
-var pw = getPassword();        // HIGH
-var leaked = pw;               // HIGH
-sendToServer(leaked);          // HIGH → LOW  ✗
 
-// Implicit flow — rò rỉ qua nhánh if
-var result = 0;                // LOW
-if (pw == "123456") result = 1;  // pc = HIGH ⇒ result thành HIGH
-sendToServer(result);          // HIGH ⊔ LOW = HIGH ⋢ LOW  ✗</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th></th><th>Jif</th><th>JSFlow</th><th>HiStar</th></tr></thead>
-          <tbody>
-            <tr><td>Mức</td><td>Ngôn ngữ (Java)</td><td>Ngôn ngữ (JavaScript)</td><td>Hệ điều hành / kernel</td></tr>
-            <tr><td>Cơ chế</td><td><b>Tĩnh</b> — compiler từ chối</td><td><b>Động</b> — trình thông dịch theo dõi lúc chạy</td><td>DIFC trên đối tượng kernel</td></tr>
-            <tr><td>Nhãn</td><td>Gắn với kiểu: {Alice → Bob}, integrity {Bank ← BankSystem}</td><td>Gắn với giá trị runtime (H/L)</td><td>Category trên thread, segment, gate…</td></tr>
-            <tr><td>Quy tắc</td><td>Confidentiality: R<sub>dest</sub> ⊆ R<sub>source</sub>; Integrity: M<sub>dest</sub> ⊆ M<sub>source</sub></td><td>Chặn explicit và implicit flow</td><td>Thread đọc file mật tự nâng nhãn (taint) → không ghi ra file công khai</td></tr>
-          </tbody>
-        </table></div>
-        <p><b>Declassify</b> hạ mức bí mật có kiểm soát (lương SECRET → khoảng lương PUBLIC). <b>Endorse</b> nâng mức tin cậy sau kiểm tra (tuổi từ request → Validate → ghi DB).</p>
-      </div>
       <div class="block">
-        <h3>Mối đe dọa và phòng thủ cho LLM agent</h3>
-        <p>Ranh giới tin cậy: entry points (prompt trộn system + user + ngữ cảnh), dữ liệu & bộ nhớ (web/email/tài liệu bị đầu độc, memory poisoning), tools/API/MCP (plugin độc, token quá quyền, đa tenant), mô hình (data poisoning). Mối đe dọa: <b>prompt injection</b> (trực tiếp/gián tiếp), lạm dụng quyền (confused deputy), <b>exfiltration</b> (EchoLeak CVE-2025-32711 qua link/ảnh markdown), rò rỉ giữa tenant, rò rỉ dữ liệu huấn luyện (membership inference, model inversion, training data extraction).</p>
+        <h3>3. Phân loại: PHE → SHE → FHE</h3>
         <div class="table-wrap"><table>
-          <thead><tr><th>Phòng thủ</th><th>Cơ chế</th><th>An toàn</th><th>Chi phí / hạn chế</th></tr></thead>
+          <thead><tr><th>Tiêu chí</th><th>PHE (partially)</th><th>SHE (somewhat)</th><th>FHE (fully)</th></tr></thead>
           <tbody>
-            <tr><td>Heuristic</td><td>Guardrails, delimiter XML/JSON, instruction hierarchy System &gt; User &gt; Tool</td><td>Thấp (xác suất, ε &gt; 0)</td><td>+1–5% token</td></tr>
-            <tr><td>Attention taint tracking</td><td>Gán nhãn token, lan truyền qua attention</td><td>Trung bình</td><td>Semantic laundering, taint explosion, cần GPU nội bộ</td></tr>
-            <tr><td>Dual-LLM</td><td>P-LLM có tool, không thấy dữ liệu ngoài; Q-LLM xử lý dữ liệu ngoài, không có tool</td><td>Khá</td><td>Data-flow manipulation; 2–2,82× token</td></tr>
-            <tr><td><b>CaMeL</b></td><td>P-LLM sinh mã Python (luồng điều khiển), dữ liệu là opaque capabilities, interpreter kiểm tra chính sách</td><td>Rất cao: chặn 100% AgentDojo</td><td>Utility 86,8% → 66,7%; 2,82× token</td></tr>
-            <tr><td>Reference monitor / tool gateway</td><td>Lưới Confidentiality × Integrity, no-read-up/no-write-down tại gateway</td><td>Cao</td><td>Label creep, over-blocking</td></tr>
-            <tr><td>FIDES, SecGPT (IsolateGPT)</td><td>Hub-and-spoke kernel phi-LLM, cô lập app</td><td>Cao nhất</td><td>Tái cấu trúc lớn</td></tr>
+            <tr><td>Phép toán</td><td>Chỉ cộng <b>hoặc</b> nhân, không giới hạn</td><td>Cộng + nhân, giới hạn độ sâu</td><td>Cộng + nhân không giới hạn</td></tr>
+            <tr><td>Hiệu năng</td><td>Nhanh nhất</td><td>Trung bình</td><td>Chậm nhất (bootstrapping)</td></tr>
+            <tr><td>Bản mã</td><td>Nhỏ</td><td>Lớn</td><td>Rất lớn</td></tr>
+            <tr><td>Ví dụ</td><td>Paillier (+), RSA (×), ElGamal (×), Goldwasser–Micali (XOR)</td><td>BGN 2005 (cộng ∞ + 1 nhân); BGV/BFV chưa bootstrap</td><td>Gentry 2009, BGV, BFV, CKKS, TFHE</td></tr>
+            <tr><td>SQL phù hợp</td><td>SUM, COUNT, AVG</td><td>SUM(Luong × HeSo), phương sai</td><td>Truy vấn tùy ý (lý thuyết)</td></tr>
+            <tr><td>Ứng dụng</td><td>CryptDB, <b>bầu cử điện tử</b></td><td>Thống kê, ML đơn giản</td><td>AI/ML riêng tư</td></tr>
           </tbody>
         </table></div>
-        <p><b>Case Supabase MCP (07/2025)</b>: ticket chứa chỉ thị ẩn (UNTRUSTED) → agent chạy bằng service_role (bỏ qua RLS) đọc <code>integration_tokens</code> (CONFIDENTIAL) → INSERT vào <code>support_messages</code> (sink khách hàng đọc) → rò rỉ, “không quyền nào bị vi phạm”. Ba bài toán mở: <b>label creep</b>, <b>declassify</b> (ai được hạ nhãn?), <b>multi-agent</b> (nhãn mất khi qua ranh giới agent).</p>
+        <div class="formula"><span class="lbl">RSA — đồng hình nhân</span>Enc(a)·Enc(b) = a<sup>e</sup>·b<sup>e</sup> = (ab)<sup>e</sup> = Enc(a·b) mod n &nbsp;·&nbsp; Ví dụ: 32 · 31 = 992 ≡ 82 (mod 91), Dec(82) = 82<sup>29</sup> mod 91 = 10 = 2 × 5</div>
+        <div class="formula"><span class="lbl">Paillier — đồng hình cộng</span>Enc(m) = g<sup>m</sup>·r<sup>n</sup> mod n² &nbsp;·&nbsp; Enc(m₁)·Enc(m₂) = Enc(m₁ + m₂) &nbsp;·&nbsp; Enc(m)<sup>k</sup> = Enc(k·m) &nbsp;·&nbsp; Dec: m = L(c<sup>λ</sup> mod n²)·μ mod n, L(u) = (u−1)/n</div>
+        <p>Textbook RSA là <b>tất định</b> (Enc(10) luôn là 82) nên không an toàn cho dữ liệu thật; Paillier và HE hiện đại là <b>xác suất</b> (r ngẫu nhiên). RSA, Paillier, ElGamal <b>không có nhiễu</b>; nhiễu chỉ xuất hiện ở HE dựa trên lattice.</p>
+        <div class="widget" id="w-paillier">
+          <h4>Paillier đồ chơi — cộng lương trên bản mã</h4>
+          <div class="controls">
+            <label>p<input type="number" id="pa-p" value="5"></label>
+            <label>q<input type="number" id="pa-q" value="7"></label>
+            <label>m₁ (lương An)<input type="number" id="pa-m1" value="4"></label>
+            <label>m₂ (lương Chi)<input type="number" id="pa-m2" value="9"></label>
+            <label>k (nhân hằng)<input type="number" id="pa-k" value="1" min="1"></label>
+          </div>
+          <div class="out" id="pa-out"></div>
+          <div class="cta-row"><button class="btn" type="button" id="pa-rand">Đổi r ngẫu nhiên (bản mã đổi, kết quả không đổi)</button></div>
+        </div>
       </div>
+
+      <div class="block">
+        <h3>4. Nhiễu và bootstrapping — câu hỏi chắc chắn có</h3>
+        <p>HE dựa trên lattice (Ring-LWE) che bí mật bằng <b>nhiễu</b> e. Mỗi phép tính làm nhiễu tăng: phép cộng tăng ít, <b>phép nhân tăng rất nhanh</b>. Nhiễu vượt ngưỡng → giải mã sai. Vì vậy SHE chỉ tính được một số tầng nhân.</p>
+        <div class="note exam"><strong>Bootstrapping dùng để làm gì?</strong><p><b>Làm mới bản mã</b>: đánh giá chính mạch giải mã một cách đồng hình (dùng khóa bí mật đã được mã hóa), tạo bản mã mới chứa cùng thông điệp nhưng <b>nhiễu nhỏ lại</b>, nhờ đó tính tiếp <b>không giới hạn</b> số phép nhân → biến SHE thành FHE (Gentry 2009). “FHE hiện đại = SHE + bootstrapping.” Đánh đổi: rất tốn thời gian (2011: ~30 phút/bit; 2021: 18 s cho 32.768 số trên CPU, ~0,5 s GPU). Với CKKS, bootstrapping cho phép tính tiếp nhưng <b>không phục hồi độ chính xác đã mất</b>.</p></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Kỹ thuật</th><th>Vai trò</th></tr></thead>
+          <tbody>
+            <tr><td>Relinearization</td><td>Sau phép nhân bản mã có 3 thành phần (d₀, d₁, d₂) → đưa về 2 (cần evaluation key)</td></tr>
+            <tr><td>Modulus switching (BGV/BFV)</td><td>Chuyển xuống modulus nhỏ hơn, giữ nhiễu tương đối nhỏ</td></tr>
+            <tr><td>Rescaling (CKKS)</td><td>Sau nhân scale thành Δ², chia qᵢ ≈ Δ để về Δ; mỗi lần tốn một level</td></tr>
+            <tr><td>Bootstrapping</td><td>Làm mới bản mã để tính tiếp</td></tr>
+            <tr><td>Leveled FHE</td><td>Biết trước độ sâu mạch → chọn tham số đủ, không cần bootstrapping</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>Độ sâu nhân</b> (multiplicative depth) = số tầng nhân nối tiếp. x⁸ bằng bình phương liên tiếp cần depth log₂8 = 3 (x² → x⁴ → x⁸). Tích vô hướng Σxᵢyᵢ chỉ cần depth 1.</p>
+      </div>
+
+      <div class="block">
+        <h3>5. FHE hiện đại: BGV, BFV, CKKS</h3>
+        <div class="grid-2">
+          <div class="card"><h4>BFV / BGV — chính xác</h4><p>Dữ liệu: <b>số nguyên modulo t</b>. Kết quả <b>chính xác</b> trong miền modulo (21 mod 17 = 4). Dùng khi cần exactness: đếm, kiểm phiếu, số tiền, so khớp nguyên.</p></div>
+          <div class="card"><h4>CKKS — gần đúng</h4><p>Dữ liệu: <b>số thực/phức</b>. Kết quả <b>gần đúng</b> (1,25 × 2,40 ≈ 3,00). Dùng khi chấp nhận sai số nhỏ: <b>Machine Learning</b>, thống kê số thực, embedding khuôn mặt.</p></div>
+          <div class="card"><h4>TFHE</h4><p>Bootstrapping nhanh (&lt; 0,1 s) trên từng bit; hợp mạch Boolean, so sánh.</p></div>
+        </div>
+        <div class="formula"><span class="lbl">BFV vs BGV — cùng m = 7, t = 17, Δ = 100, e = 3</span>BFV: Δ·m + e = 703 → round(703/100) = 7 (scale xuống, làm tròn) &nbsp;·&nbsp; BGV: m + t·e = 58 → 58 mod 17 = 7 (lấy mod t)</div>
+        <div class="formula"><span class="lbl">Packing / SIMD</span>[2, 3, 4] × [5, 6, 7] = [10, 18, 28] → BFV với t = 17: [10, 1, 11] &nbsp;·&nbsp; CKKS: gần đúng [10, 18, 28]</div>
+        <div class="formula"><span class="lbl">Ring-LWE</span>R = Z<sub>q</sub>[X]/(X<sup>N</sup> + 1), N ≈ 8192–32768 · b = −a·s + m + e (mod q) · Dec: b + a·s = m + e</div>
+        <div class="widget" id="w-bfv">
+          <h4>Giải mã BFV và BGV bằng tay</h4>
+          <div class="controls">
+            <label>m (thông điệp)<input type="number" id="bf-m" value="7"></label>
+            <label>t (modulus bản rõ)<input type="number" id="bf-t" value="17"></label>
+            <label>Δ (scale BFV)<input type="number" id="bf-d" value="100"></label>
+            <label>e (nhiễu)<input type="number" id="bf-e" value="3"></label>
+          </div>
+          <div class="out" id="bf-out"></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>6. Chọn lược đồ cho hệ thống — dạng câu vận dụng</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Hệ thống</th><th>Cần</th><th>Chọn</th></tr></thead>
+          <tbody>
+            <tr><td><b>E-voting</b> (kiểm phiếu)</td><td>Chỉ cộng phiếu 0/1, kết quả chính xác</td><td><b>PHE cộng</b> như Paillier (slide ghi ứng dụng của PHE là “CryptDB, bầu cử điện tử”); nếu cần FHE → <b>BFV/BGV</b> (chính xác), không dùng CKKS (gần đúng)</td></tr>
+            <tr><td><b>Machine Learning</b> riêng tư (huấn luyện/suy luận, hồi quy logistic, LLM)</td><td>Số thực, nhiều phép nhân, chấp nhận sai số</td><td><b>CKKS</b></td></tr>
+            <tr><td>SUM/AVG lương trên cloud (CryptDB)</td><td>Chỉ cộng</td><td><b>Paillier</b></td></tr>
+            <tr><td>SUM(Luong × HeSo), phương sai, đa thức bậc thấp</td><td>Cộng + nhân, độ sâu nhỏ</td><td>SHE / leveled BFV-BGV (số nguyên) hoặc CKKS (số thực)</td></tr>
+            <tr><td>Số dư, lãi ngân hàng cần chính xác tuyệt đối</td><td>Số nguyên, cộng + nhân</td><td><b>BFV/BGV</b></td></tr>
+            <tr><td>So khớp khuôn mặt (cosine embedding)</td><td>Tích vô hướng số thực, depth 1</td><td><b>CKKS</b> leveled</td></tr>
+            <tr><td>Apple Enhanced Visual Search</td><td>So khớp vector đặc trưng ảnh</td><td>BFV</td></tr>
+            <tr><td>So sánh, mạch Boolean</td><td>Phép trên bit, bootstrapping nhanh</td><td>TFHE</td></tr>
+          </tbody>
+        </table></div>
+        <p>Hàm phi tuyến phải xấp xỉ bằng đa thức: CryptoNets (Microsoft, ICML 2016) thay ReLU bằng x²; sigmoid σ(z) ≈ 0,5 + 0,150z − 0,0016z³ (đủ chính xác khi z ∈ [−8, 8]); THE-X, NEXUS thay softmax/GELU/LayerNorm.</p>
+      </div>
+
+      <div class="block">
+        <h3>7. Kháng lượng tử và tổng kết</h3>
+        <p>Thuật toán <b>Shor</b> phân tích thừa số và logarit rời rạc trong thời gian đa thức → phá RSA, ElGamal, ECC, Paillier. <b>Grover</b> chỉ giảm vét cạn cỡ căn bậc hai → tăng độ dài khóa đối xứng. CKKS, BFV, BGV dựa trên <b>Ring-LWE</b> (lattice + nhiễu) — cùng nền tảng với NIST ML-KEM (FIPS 203, 2024) → an toàn hậu lượng tử, chống kịch bản “thu thập bây giờ, giải mã sau”. Ví dụ thu nhỏ: không nhiễu thì khử Gauss ra đúng khóa (3, 5); thêm nhiễu ±1 thì khử Gauss ra (2, 6) sai.</p>
+        <p>Ưu điểm: dữ liệu luôn mã hóa ở cả 3 trạng thái; rò rỉ CSDL chỉ lộ bản mã; vẫn chạy SUM/AVG/ML; hỗ trợ tuân thủ GDPR. Hạn chế: chậm hơn bản rõ nhiều bậc, bản mã lớn; so sánh, sắp xếp, JOIN còn khó; quản lý khóa và chọn tham số phức tạp. Hướng đi: tăng tốc phần cứng, kết hợp TEE/MPC, trình biên dịch FHE.</p>
+      </div>
+      <div class="keys"><span class="story-lbl">Từ khóa cần nắm</span><dl><div><dt>Homomorphic</dt><dd>Tính trên bản mã, giải ra đúng kết quả</dd></div><div><dt>Data in use</dt><dd>Dữ liệu đang xử lý — chỗ HE bảo vệ</dd></div><div><dt>PHE / SHE / FHE</dt><dd>Một phép / giới hạn độ sâu / không giới hạn</dd></div><div><dt>Paillier (+) · RSA, ElGamal (×) · GM (XOR)</dt><dd>PHE</dd></div><div><dt>Noise · Bootstrapping</dt><dd>Nhiễu tăng theo phép tính · làm mới bản mã</dd></div><div><dt>BFV/BGV vs CKKS</dt><dd>Nguyên, chính xác vs thực, gần đúng</dd></div><div><dt>Relinearization · Modulus switching · Rescaling</dt><dd>Kỹ thuật quản lý nhiễu/kích thước</dd></div><div><dt>Ring-LWE</dt><dd>Nền lattice, kháng lượng tử</dd></div></dl></div>
     </section>
-
     <!-- ===================== DFL ===================== -->
     <section class="chapter" id="dfl" aria-labelledby="dfl-t">
       <div class="chapter-head">
@@ -580,6 +756,12 @@ sendToServer(result);          // HIGH ⊔ LOW = HIGH ⋢ LOW  ✗</div>
         <h2 id="dfl-t">Privacy-Preserving trong Decentralized Federated Learning</h2>
         <div class="row"><span class="pill">3 câu</span><a class="btn" href="quiz/dfl-federated-learning.html">Trắc nghiệm + tự luận DFL →</a></div>
       </div>
+      <div class="learn">
+        <div class="story"><span class="story-lbl">Bắt đầu từ chuyện đời thường</span><p>Năm bệnh viện muốn cùng huấn luyện một AI đoán bệnh, nhưng luật không cho gửi hồ sơ bệnh nhân ra ngoài. Ý tưởng: thay vì gom dữ liệu về một chỗ, <b>gửi mô hình đi học ở từng bệnh viện</b>, mỗi nơi chỉ gửi lại “bài học rút ra” (các con số cập nhật mô hình). Dữ liệu không rời bệnh viện.</p></div>
+        <h3 class="learn-h">Từng bước hiểu</h3>
+        <ol class="steps"><li><b class="step-t">Federated Learning</b><span>Mỗi nơi huấn luyện cục bộ rồi gửi cập nhật; một máy chủ cộng lại thành mô hình chung (<b>CFL</b>). Bỏ máy chủ, các nơi trao đổi trực tiếp với hàng xóm (<b>DFL</b>).</span></li><li><b class="step-t">Không gửi dữ liệu vẫn lộ</b><span>Cập nhật (gradient) được tính thẳng từ dữ liệu nên có thể bị đọc ngược ra dữ liệu (<b>gradient leakage</b>), hoặc đoán một người có trong dữ liệu huấn luyện không (<b>membership inference</b>). Giống truy vấn tổng trong CSDL vẫn lộ lương một người.</span></li><li><b class="step-t">DFL lộ hơn ở đâu</b><span>Trong DFL mỗi hàng xóm đều thấy cập nhật thô của bạn — mỗi node như một “máy chủ nhỏ”. Thêm tấn công dựa trên cấu trúc mạng (Sybil, Eclipse).</span></li><li><b class="step-t">Cách bảo vệ</b><span>Thêm nhiễu có kiểm soát (<b>DP</b>), cộng trên bản mã (<b>HE</b>), cộng bằng chia sẻ bí mật để chỉ lộ tổng (<b>secure aggregation/MPC</b>), hoặc chạy trong vùng phần cứng an toàn (<b>TEE</b>). Luôn đánh đổi độ chính xác và chi phí.</span></li></ol>
+      </div>
+      <h3 class="deep-h">Đi sâu — chi tiết để làm bài</h3>
       <div class="block">
         <p><b>Federated Learning</b>: nhiều thiết bị/tổ chức cùng huấn luyện mô hình chung mà <b>không chia sẻ dữ liệu thô</b>, chỉ gửi tham số hoặc gradient. 4 bước: phân phối mô hình → huấn luyện cục bộ → gửi cập nhật → tổng hợp & cập nhật.</p>
         <figure>
@@ -637,8 +819,51 @@ sendToServer(result);          // HIGH ⊔ LOW = HIGH ⋢ LOW  ✗</div>
         </table></div>
         <p>Kết quả cần nhớ: DP-DFL trên MNIST giảm SSIM tái tạo gradient (0,340 → ~0,01–0,18), MIA AUC ≈ 0,5, nhưng nhiễu mạnh có thể làm accuracy rơi 98,87% → 42,10%. DFL + HE (CKKS) + Blockchain PBFT (Latif 2025): accuracy 98,68%, loại 40/40 cập nhật độc hại, nhưng mã hóa 0,814 s/cập nhật. Không có cấu hình “một cỡ cho tất cả”: y tế, tài chính, IoT cần đánh đổi khác nhau.</p>
       </div>
+      <div class="keys"><span class="story-lbl">Từ khóa cần nắm</span><dl><div><dt>FL · CFL · DFL</dt><dd>Học liên kết · có server · ngang hàng</dd></div><div><dt>Gradient leakage</dt><dd>Tái tạo dữ liệu từ gradient</dd></div><div><dt>Membership inference</dt><dd>Đoán bản ghi có trong tập huấn luyện</dd></div><div><dt>Honest-but-curious · Malicious · Colluding</dt><dd>Kiểu kẻ tấn công</dd></div><div><dt>Sybil · Eclipse</dt><dd>Tấn công topology, chỉ có ở DFL</dd></div><div><dt>DP · HE · SecAgg/MPC · TEE</dt><dd>Bốn nhóm kỹ thuật bảo vệ</dd></div></dl></div>
     </section>
-
+    <!-- ===================== DATA WAREHOUSE ===================== -->
+    <section class="chapter" id="dw" aria-labelledby="dw-t">
+      <div class="chapter-head">
+        <span class="tag">Phần 9 · Chưa có slide trong repo</span>
+        <h2 id="dw-t">Security in Data Warehouse</h2>
+        <div class="row"><span class="pill">2 câu</span><a class="btn" href="quiz/dw-data-warehouse.html">Trắc nghiệm Data Warehouse →</a></div>
+      </div>
+      <div class="learn">
+        <div class="story"><span class="story-lbl">Bắt đầu từ chuyện đời thường</span><p>Công ty gom dữ liệu bán hàng, nhân sự, khách hàng của mọi chi nhánh về một <b>kho tổng</b> để ban giám đốc xem báo cáo. Kho tiện cho phân tích, nhưng cũng là nơi “béo bở” nhất để trộm. Và dù chỉ cho xem số liệu tổng, người khéo vẫn moi được thông tin cá nhân: “tổng lương phòng IT” trừ “tổng lương phòng IT trừ An” là ra lương An.</p></div>
+        <h3 class="learn-h">Từng bước hiểu</h3>
+        <ol class="steps"><li><b class="step-t">Kho dữ liệu là gì</b><span>Dữ liệu tích hợp từ nhiều nguồn (qua <b>ETL</b>), theo chủ đề, lưu lịch sử, chủ yếu để đọc và phân tích (<b>OLAP</b>).</span></li><li><b class="step-t">Rủi ro chính</b><span>Tập trung dữ liệu nhạy cảm; nhà phân tích có quyền đọc rộng; <b>suy diễn</b> từ số liệu tổng hợp.</span></li><li><b class="step-t">Chống suy diễn</b><span>Từ chối truy vấn có tập quá nhỏ hoặc quá lớn (k ≤ |tập| ≤ n − k), ẩn ô ít người, kiểm toán chuỗi truy vấn, thêm nhiễu (DP).</span></li></ol>
+      </div>
+      <h3 class="deep-h">Đi sâu — chi tiết để làm bài</h3>
+      <div class="block">
+        <div class="note"><strong>Lưu ý nguồn</strong><p>Không có slide phần này. Nội dung là kiến thức chuẩn về bảo mật kho dữ liệu và kiểm soát suy diễn (sách tham khảo số 3 của môn, Gertz & Jajodia, có chương riêng về chủ đề này). Đề chỉ có 2 câu: nắm 4 đặc trưng, các rủi ro và bảng kỹ thuật inference control bên dưới.</p></div>
+        <p><b>Data warehouse</b> (Inmon): <b>subject-oriented, integrated, time-variant, non-volatile</b> — gom dữ liệu từ nhiều hệ thống nguồn qua <b>ETL</b>, lưu lịch sử, chủ yếu đọc, phục vụ phân tích <b>OLAP</b> (roll-up, drill-down, slice, dice) trên mô hình star schema (fact table + dimension tables); data mart là tập con cho một phòng ban.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Rủi ro</th><th>Biện pháp</th></tr></thead>
+          <tbody>
+            <tr><td>Tập trung dữ liệu nhạy cảm từ nhiều nguồn → mục tiêu giá trị cao</td><td>Mã hóa khi lưu và truyền, phân vùng, sao lưu an toàn</td></tr>
+            <tr><td>Nhà phân tích có quyền đọc rộng (insider)</td><td>RBAC, row/cell-level security, least privilege, kiểm toán truy vấn</td></tr>
+            <tr><td><b>Suy diễn</b> qua truy vấn tổng hợp, drill-down tới ô ít người, lấy hiệu hai tổng</td><td>Inference control: ngưỡng kích thước ô, chặn ô nhỏ, Differential Privacy</td></tr>
+            <tr><td>Lộ dữ liệu cá nhân khi ETL</td><td>Data minimization, masking, pseudonymization (nhớ bài học DP: chỉ xóa tên là chưa đủ)</td></tr>
+            <tr><td>Chính sách bảo mật của các nguồn khác nhau</td><td>Hợp nhất chính sách, theo dõi lineage, metadata bảo mật</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Kiểm soát suy diễn (inference control) — trọng tâm của phần này</h3>
+        <p><b>Inference problem</b>: suy ra dữ liệu mật từ dữ liệu được phép xem. <b>Aggregation problem</b>: từng mục không nhạy cảm nhưng gộp lại thành nhạy cảm.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Kỹ thuật</th><th>Cách làm</th><th>Điểm yếu</th></tr></thead>
+          <tbody>
+            <tr><td>Query set size restriction</td><td>Chỉ trả lời khi k ≤ |tập| ≤ n − k (chặn cả tập quá lớn vì lấy phần bù)</td><td>Bị tracker attack: ghép truy vấn lớn rồi lấy hiệu</td></tr>
+            <tr><td>Query set overlap control</td><td>Từ chối truy vấn chồng lấn quá nhiều với truy vấn trước</td><td>Phải nhớ lịch sử từng người; thông đồng phá được</td></tr>
+            <tr><td>Cell suppression</td><td>Ẩn ô ít bản ghi (primary) và thêm ô khác (complementary)</td><td>Mất thông tin</td></tr>
+            <tr><td>Query auditing</td><td>Phân tích lịch sử, từ chối truy vấn làm lộ giá trị cá nhân</td><td>Tốn kém</td></tr>
+            <tr><td>Data perturbation</td><td>Sửa/hoán đổi dữ liệu (swapping — Census 2010)</td><td>Không có bảo đảm hình thức</td></tr>
+            <tr><td>Output perturbation</td><td>Thêm nhiễu vào kết quả — <b>Differential Privacy</b> (Census 2020)</td><td>Giảm độ chính xác, nhất là nhóm nhỏ</td></tr>
+          </tbody>
+        </table></div>
+        <div class="formula"><span class="lbl">Ví dụ</span>n = 100, k = 5 → chỉ trả lời truy vấn có 5 ≤ |tập| ≤ 95</div>
+      </div>
+      <div class="keys"><span class="story-lbl">Từ khóa cần nắm</span><dl><div><dt>Subject-oriented, integrated, time-variant, non-volatile</dt><dd>4 đặc trưng (Inmon)</dd></div><div><dt>ETL · OLAP · Star schema</dt><dd>Nạp dữ liệu · phân tích · fact + dimension</dd></div><div><dt>Inference · Aggregation problem</dt><dd>Suy ra dữ liệu mật · gộp lại thành nhạy cảm</dd></div><div><dt>Query set size restriction</dt><dd>k ≤ |tập| ≤ n − k</dd></div><div><dt>Cell suppression · Perturbation · Auditing</dt><dd>Ẩn ô nhỏ · thêm nhiễu/hoán đổi · theo dõi truy vấn</dd></div></dl></div>
+    </section>
     <!-- ===================== DIFFERENTIAL PRIVACY ===================== -->
     <section class="chapter" id="dp" aria-labelledby="dp-t">
       <div class="chapter-head">
@@ -646,6 +871,12 @@ sendToServer(result);          // HIGH ⊔ LOW = HIGH ⋢ LOW  ✗</div>
         <h2 id="dp-t">Differential Privacy — quyền riêng tư vi phân</h2>
         <div class="row"><span class="pill hot">7 câu · có tính toán</span><a class="btn primary" href="quiz/dp-differential-privacy.html">Trắc nghiệm + bài tập DP →</a></div>
       </div>
+      <div class="learn">
+        <div class="story"><span class="story-lbl">Bắt đầu từ chuyện đời thường</span><p>Lớp có 40 bạn, cô giáo công bố “điểm trung bình lớp là 7,2”. Hôm sau một bạn chuyển trường, cô công bố lại “7,25”. Từ hai con số đó, ai tinh ý tính ra điểm của bạn vừa chuyển: 40 × 7,2 − 39 × 7,25 = 5,25. Dù cô <b>chỉ công bố số trung bình</b>, thông tin cá nhân vẫn lộ. Muốn chặn, cô có thể cộng thêm một chút ngẫu nhiên vào con số công bố — đủ nhỏ để số liệu vẫn hữu ích, đủ lớn để không ai đoán được điểm của một người.</p></div>
+        <h3 class="learn-h">Từng bước hiểu</h3>
+        <ol class="steps"><li><b class="step-t">Xóa tên là chưa đủ</b><span>Ghép bảng ẩn danh với dữ liệu công khai khác (mã bưu điện + ngày sinh + giới tính) vẫn tìm ra người. Gom nhóm cho mỗi người lẫn trong k người (<b>k-anonymity</b>) cũng vỡ khi công bố nhiều lần.</span></li><li><b class="step-t">Ý tưởng DP</b><span>Kết quả công bố phải trông <b>gần như giống nhau</b> dù có hay không có bạn trong dữ liệu. Hai bộ dữ liệu khác nhau đúng một người gọi là <b>láng giềng</b>.</span></li><li><b class="step-t">ε — núm vặn riêng tư</b><span><b>ε</b> đo mức “gần như giống nhau”: xác suất mỗi kết quả chênh tối đa e<sup>ε</sup> lần. ε nhỏ = riêng tư mạnh = nhiều nhiễu. <b>δ</b> là xác suất rất nhỏ được phép vượt giới hạn.</span></li><li><b class="step-t">Một người đổi được bao nhiêu? — sensitivity</b><span><b>Δq</b> là mức thay đổi lớn nhất của đáp án khi thêm/bớt một người. Đếm: 1. Tổng điểm khi điểm nằm trong [0, 10]: 10.</span></li><li><b class="step-t">Thêm bao nhiêu nhiễu? — Laplace</b><span>Cộng nhiễu Laplace với độ rộng <b>b = Δq / ε</b> (ngược lại ε = Δq / b). Mỗi lần công bố tiêu một phần <b>ngân sách</b>; các ε cộng dồn.</span></li><li><b class="step-t">Không tin người giữ dữ liệu</b><span>Mỗi người tự “tung đồng xu” làm nhiễu câu trả lời trước khi gửi (<b>local DP</b>, randomized response): giữ thật với xác suất p thì ε = ln(p/(1−p)).</span></li></ol>
+      </div>
+      <h3 class="deep-h">Đi sâu — chi tiết để làm bài</h3>
 
       <div class="block">
         <h3>1. Vì sao “xóa tên” và “chỉ công bố thống kê” đều thất bại</h3>
@@ -785,238 +1016,8 @@ sendToServer(result);          // HIGH ⊔ LOW = HIGH ⋢ LOW  ✗</div>
           </tbody>
         </table></div>
       </div>
+      <div class="keys"><span class="story-lbl">Từ khóa cần nắm</span><dl><div><dt>Neighboring datasets</dt><dd>Khác nhau đúng một người</dd></div><div><dt>ε · δ</dt><dd>Mức riêng tư (nhỏ = mạnh) · khe hở xác suất</dd></div><div><dt>Sensitivity Δq</dt><dd>COUNT 1 · SUM[0,B] B · AVG (b−a)/n</dd></div><div><dt>Laplace</dt><dd>b = Δq/ε ⇔ ε = Δq/b</dd></div><div><dt>Gaussian</dt><dd>(ε, δ)-DP</dd></div><div><dt>Composition · Budget</dt><dd>ε cộng dồn; hết ngân sách thì từ chối</dd></div><div><dt>Post-processing</dt><dd>Không tốn thêm ε</dd></div><div><dt>Central vs Local DP · Randomized response</dt><dd>Nhiễu ở server / ở người dùng; ε = ln(p/(1−p))</dd></div><div><dt>k-anonymity</dt><dd>Lẫn trong k người; vỡ khi kết hợp</dd></div></dl></div>
     </section>
-
-    <!-- ===================== HOMOMORPHIC ENCRYPTION ===================== -->
-    <section class="chapter" id="he" aria-labelledby="he-t">
-      <div class="chapter-head">
-        <span class="tag">Phần 7 · Chủ đề thuyết trình Nhóm G4</span>
-        <h2 id="he-t">Homomorphic Encryption — mã hóa đồng hình</h2>
-        <div class="row"><span class="pill hot">5 câu · vận dụng chọn lược đồ</span><a class="btn primary" href="quiz/he-homomorphic-encryption.html">Trắc nghiệm + bài tập HE →</a></div>
-      </div>
-
-      <div class="block">
-        <h3>1. Bài toán: CSDL trên cloud</h3>
-        <p>Bảng <code>NhanVien</code> đặt trên cloud (DBaaS: Amazon RDS, Azure SQL…). Admin nhà cung cấp, kẻ xâm nhập, bản sao lưu, và <b>RAM lúc xử lý truy vấn</b> đều có thể làm lộ dữ liệu (chi phí trung bình một vụ rò rỉ 2024: 4,88 triệu USD). Với mã hóa thường chỉ chọn được một: bí mật <i>hoặc</i> xử lý truy vấn.</p>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Giải pháp</th><th>Khi lưu</th><th>Khi truyền</th><th>Khi xử lý</th></tr></thead>
-          <tbody>
-            <tr><td>TDE (encryption at rest)</td><td>✓</td><td>—</td><td>✗ giải mã vào RAM</td></tr>
-            <tr><td>TLS (in transit)</td><td>—</td><td>✓</td><td>✗ server thấy dữ liệu rõ</td></tr>
-            <tr><td>Tải về client giải mã</td><td>✓</td><td>✓</td><td>✗ tốn băng thông, mất lợi ích cloud</td></tr>
-            <tr><td><b>Homomorphic encryption</b></td><td>✓</td><td>✓</td><td><b>✓ data in use</b></td></tr>
-          </tbody>
-        </table></div>
-      </div>
-
-      <div class="block">
-        <h3>2. Định nghĩa và quy trình 4 bước</h3>
-        <div class="formula"><span class="lbl">Tính chất đồng hình</span>Dec( Enc(a) ⊛ Enc(b) ) = a ∘ b &nbsp;&nbsp; ví dụ Enc(25tr) ⊕ Enc(30tr) = Enc(55tr)</div>
-        <figure>
-          <svg viewBox="0 0 640 110" role="img" aria-label="KeyGen, Enc, Eval, Dec">
-            <g font-size="13">
-              <rect x="5" y="20" width="140" height="62" rx="8" class="s-surface st-line"/><text x="75" y="44" text-anchor="middle" font-weight="700">1 · KeyGen</text><text x="75" y="64" text-anchor="middle" font-size="11" class="muted">pk, sk, evk — client giữ sk</text>
-              <rect x="165" y="20" width="140" height="62" rx="8" class="s-surface st-line"/><text x="235" y="44" text-anchor="middle" font-weight="700">2 · Enc (client)</text><text x="235" y="64" text-anchor="middle" font-size="11" class="muted">mã từng giá trị bằng pk</text>
-              <rect x="325" y="20" width="140" height="62" rx="8" class="s-accent-soft st-accent"/><text x="395" y="44" text-anchor="middle" font-weight="700">3 · Eval (server)</text><text x="395" y="64" text-anchor="middle" font-size="11" class="muted">tính trên bản mã bằng evk</text>
-              <rect x="485" y="20" width="150" height="62" rx="8" class="s-surface st-line"/><text x="560" y="44" text-anchor="middle" font-weight="700">4 · Dec (client)</text><text x="560" y="64" text-anchor="middle" font-size="11" class="muted">giải kết quả bằng sk</text>
-            </g>
-            <text x="320" y="104" text-anchor="middle" font-size="12" class="muted">Server tính được nhưng không bao giờ có sk → không đọc được dữ liệu</text>
-          </svg>
-        </figure>
-        <p>Truy vấn trên bản mã kiểu CryptDB: ứng dụng mã cột <code>Luong</code> bằng Paillier trước khi INSERT; cột <code>PhongBan</code> mã <b>tất định</b> để so sánh bằng; server viết lại <code>SUM(Luong)</code> thành phép nhân bản mã mod n² rồi trả một bản mã duy nhất.</p>
-        <div class="seq">SELECT SUM(Luong) FROM NhanVien WHERE PhongBan = 'IT'          -- ứng dụng
-SELECT HOM_SUM(Luong_enc) FROM NhanVien WHERE PhongBan_det = 0x7A3F…  -- server thực thi</div>
-      </div>
-
-      <div class="block">
-        <h3>3. Phân loại: PHE → SHE → FHE</h3>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Tiêu chí</th><th>PHE (partially)</th><th>SHE (somewhat)</th><th>FHE (fully)</th></tr></thead>
-          <tbody>
-            <tr><td>Phép toán</td><td>Chỉ cộng <b>hoặc</b> nhân, không giới hạn</td><td>Cộng + nhân, giới hạn độ sâu</td><td>Cộng + nhân không giới hạn</td></tr>
-            <tr><td>Hiệu năng</td><td>Nhanh nhất</td><td>Trung bình</td><td>Chậm nhất (bootstrapping)</td></tr>
-            <tr><td>Bản mã</td><td>Nhỏ</td><td>Lớn</td><td>Rất lớn</td></tr>
-            <tr><td>Ví dụ</td><td>Paillier (+), RSA (×), ElGamal (×), Goldwasser–Micali (XOR)</td><td>BGN 2005 (cộng ∞ + 1 nhân); BGV/BFV chưa bootstrap</td><td>Gentry 2009, BGV, BFV, CKKS, TFHE</td></tr>
-            <tr><td>SQL phù hợp</td><td>SUM, COUNT, AVG</td><td>SUM(Luong × HeSo), phương sai</td><td>Truy vấn tùy ý (lý thuyết)</td></tr>
-            <tr><td>Ứng dụng</td><td>CryptDB, <b>bầu cử điện tử</b></td><td>Thống kê, ML đơn giản</td><td>AI/ML riêng tư</td></tr>
-          </tbody>
-        </table></div>
-        <div class="formula"><span class="lbl">RSA — đồng hình nhân</span>Enc(a)·Enc(b) = a<sup>e</sup>·b<sup>e</sup> = (ab)<sup>e</sup> = Enc(a·b) mod n &nbsp;·&nbsp; Ví dụ: 32 · 31 = 992 ≡ 82 (mod 91), Dec(82) = 82<sup>29</sup> mod 91 = 10 = 2 × 5</div>
-        <div class="formula"><span class="lbl">Paillier — đồng hình cộng</span>Enc(m) = g<sup>m</sup>·r<sup>n</sup> mod n² &nbsp;·&nbsp; Enc(m₁)·Enc(m₂) = Enc(m₁ + m₂) &nbsp;·&nbsp; Enc(m)<sup>k</sup> = Enc(k·m) &nbsp;·&nbsp; Dec: m = L(c<sup>λ</sup> mod n²)·μ mod n, L(u) = (u−1)/n</div>
-        <p>Textbook RSA là <b>tất định</b> (Enc(10) luôn là 82) nên không an toàn cho dữ liệu thật; Paillier và HE hiện đại là <b>xác suất</b> (r ngẫu nhiên). RSA, Paillier, ElGamal <b>không có nhiễu</b>; nhiễu chỉ xuất hiện ở HE dựa trên lattice.</p>
-        <div class="widget" id="w-paillier">
-          <h4>Paillier đồ chơi — cộng lương trên bản mã</h4>
-          <div class="controls">
-            <label>p<input type="number" id="pa-p" value="5"></label>
-            <label>q<input type="number" id="pa-q" value="7"></label>
-            <label>m₁ (lương An)<input type="number" id="pa-m1" value="4"></label>
-            <label>m₂ (lương Chi)<input type="number" id="pa-m2" value="9"></label>
-            <label>k (nhân hằng)<input type="number" id="pa-k" value="1" min="1"></label>
-          </div>
-          <div class="out" id="pa-out"></div>
-          <div class="cta-row"><button class="btn" type="button" id="pa-rand">Đổi r ngẫu nhiên (bản mã đổi, kết quả không đổi)</button></div>
-        </div>
-      </div>
-
-      <div class="block">
-        <h3>4. Nhiễu và bootstrapping — câu hỏi chắc chắn có</h3>
-        <p>HE dựa trên lattice (Ring-LWE) che bí mật bằng <b>nhiễu</b> e. Mỗi phép tính làm nhiễu tăng: phép cộng tăng ít, <b>phép nhân tăng rất nhanh</b>. Nhiễu vượt ngưỡng → giải mã sai. Vì vậy SHE chỉ tính được một số tầng nhân.</p>
-        <div class="note exam"><strong>Bootstrapping dùng để làm gì?</strong><p><b>Làm mới bản mã</b>: đánh giá chính mạch giải mã một cách đồng hình (dùng khóa bí mật đã được mã hóa), tạo bản mã mới chứa cùng thông điệp nhưng <b>nhiễu nhỏ lại</b>, nhờ đó tính tiếp <b>không giới hạn</b> số phép nhân → biến SHE thành FHE (Gentry 2009). “FHE hiện đại = SHE + bootstrapping.” Đánh đổi: rất tốn thời gian (2011: ~30 phút/bit; 2021: 18 s cho 32.768 số trên CPU, ~0,5 s GPU). Với CKKS, bootstrapping cho phép tính tiếp nhưng <b>không phục hồi độ chính xác đã mất</b>.</p></div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Kỹ thuật</th><th>Vai trò</th></tr></thead>
-          <tbody>
-            <tr><td>Relinearization</td><td>Sau phép nhân bản mã có 3 thành phần (d₀, d₁, d₂) → đưa về 2 (cần evaluation key)</td></tr>
-            <tr><td>Modulus switching (BGV/BFV)</td><td>Chuyển xuống modulus nhỏ hơn, giữ nhiễu tương đối nhỏ</td></tr>
-            <tr><td>Rescaling (CKKS)</td><td>Sau nhân scale thành Δ², chia qᵢ ≈ Δ để về Δ; mỗi lần tốn một level</td></tr>
-            <tr><td>Bootstrapping</td><td>Làm mới bản mã để tính tiếp</td></tr>
-            <tr><td>Leveled FHE</td><td>Biết trước độ sâu mạch → chọn tham số đủ, không cần bootstrapping</td></tr>
-          </tbody>
-        </table></div>
-        <p><b>Độ sâu nhân</b> (multiplicative depth) = số tầng nhân nối tiếp. x⁸ bằng bình phương liên tiếp cần depth log₂8 = 3 (x² → x⁴ → x⁸). Tích vô hướng Σxᵢyᵢ chỉ cần depth 1.</p>
-      </div>
-
-      <div class="block">
-        <h3>5. FHE hiện đại: BGV, BFV, CKKS</h3>
-        <div class="grid-2">
-          <div class="card"><h4>BFV / BGV — chính xác</h4><p>Dữ liệu: <b>số nguyên modulo t</b>. Kết quả <b>chính xác</b> trong miền modulo (21 mod 17 = 4). Dùng khi cần exactness: đếm, kiểm phiếu, số tiền, so khớp nguyên.</p></div>
-          <div class="card"><h4>CKKS — gần đúng</h4><p>Dữ liệu: <b>số thực/phức</b>. Kết quả <b>gần đúng</b> (1,25 × 2,40 ≈ 3,00). Dùng khi chấp nhận sai số nhỏ: <b>Machine Learning</b>, thống kê số thực, embedding khuôn mặt.</p></div>
-          <div class="card"><h4>TFHE</h4><p>Bootstrapping nhanh (&lt; 0,1 s) trên từng bit; hợp mạch Boolean, so sánh.</p></div>
-        </div>
-        <div class="formula"><span class="lbl">BFV vs BGV — cùng m = 7, t = 17, Δ = 100, e = 3</span>BFV: Δ·m + e = 703 → round(703/100) = 7 (scale xuống, làm tròn) &nbsp;·&nbsp; BGV: m + t·e = 58 → 58 mod 17 = 7 (lấy mod t)</div>
-        <div class="formula"><span class="lbl">Packing / SIMD</span>[2, 3, 4] × [5, 6, 7] = [10, 18, 28] → BFV với t = 17: [10, 1, 11] &nbsp;·&nbsp; CKKS: gần đúng [10, 18, 28]</div>
-        <div class="formula"><span class="lbl">Ring-LWE</span>R = Z<sub>q</sub>[X]/(X<sup>N</sup> + 1), N ≈ 8192–32768 · b = −a·s + m + e (mod q) · Dec: b + a·s = m + e</div>
-        <div class="widget" id="w-bfv">
-          <h4>Giải mã BFV và BGV bằng tay</h4>
-          <div class="controls">
-            <label>m (thông điệp)<input type="number" id="bf-m" value="7"></label>
-            <label>t (modulus bản rõ)<input type="number" id="bf-t" value="17"></label>
-            <label>Δ (scale BFV)<input type="number" id="bf-d" value="100"></label>
-            <label>e (nhiễu)<input type="number" id="bf-e" value="3"></label>
-          </div>
-          <div class="out" id="bf-out"></div>
-        </div>
-      </div>
-
-      <div class="block">
-        <h3>6. Chọn lược đồ cho hệ thống — dạng câu vận dụng</h3>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Hệ thống</th><th>Cần</th><th>Chọn</th></tr></thead>
-          <tbody>
-            <tr><td><b>E-voting</b> (kiểm phiếu)</td><td>Chỉ cộng phiếu 0/1, kết quả chính xác</td><td><b>PHE cộng</b> như Paillier (slide ghi ứng dụng của PHE là “CryptDB, bầu cử điện tử”); nếu cần FHE → <b>BFV/BGV</b> (chính xác), không dùng CKKS (gần đúng)</td></tr>
-            <tr><td><b>Machine Learning</b> riêng tư (huấn luyện/suy luận, hồi quy logistic, LLM)</td><td>Số thực, nhiều phép nhân, chấp nhận sai số</td><td><b>CKKS</b></td></tr>
-            <tr><td>SUM/AVG lương trên cloud (CryptDB)</td><td>Chỉ cộng</td><td><b>Paillier</b></td></tr>
-            <tr><td>SUM(Luong × HeSo), phương sai, đa thức bậc thấp</td><td>Cộng + nhân, độ sâu nhỏ</td><td>SHE / leveled BFV-BGV (số nguyên) hoặc CKKS (số thực)</td></tr>
-            <tr><td>Số dư, lãi ngân hàng cần chính xác tuyệt đối</td><td>Số nguyên, cộng + nhân</td><td><b>BFV/BGV</b></td></tr>
-            <tr><td>So khớp khuôn mặt (cosine embedding)</td><td>Tích vô hướng số thực, depth 1</td><td><b>CKKS</b> leveled</td></tr>
-            <tr><td>Apple Enhanced Visual Search</td><td>So khớp vector đặc trưng ảnh</td><td>BFV</td></tr>
-            <tr><td>So sánh, mạch Boolean</td><td>Phép trên bit, bootstrapping nhanh</td><td>TFHE</td></tr>
-          </tbody>
-        </table></div>
-        <p>Hàm phi tuyến phải xấp xỉ bằng đa thức: CryptoNets (Microsoft, ICML 2016) thay ReLU bằng x²; sigmoid σ(z) ≈ 0,5 + 0,150z − 0,0016z³ (đủ chính xác khi z ∈ [−8, 8]); THE-X, NEXUS thay softmax/GELU/LayerNorm.</p>
-      </div>
-
-      <div class="block">
-        <h3>7. Kháng lượng tử và tổng kết</h3>
-        <p>Thuật toán <b>Shor</b> phân tích thừa số và logarit rời rạc trong thời gian đa thức → phá RSA, ElGamal, ECC, Paillier. <b>Grover</b> chỉ giảm vét cạn cỡ căn bậc hai → tăng độ dài khóa đối xứng. CKKS, BFV, BGV dựa trên <b>Ring-LWE</b> (lattice + nhiễu) — cùng nền tảng với NIST ML-KEM (FIPS 203, 2024) → an toàn hậu lượng tử, chống kịch bản “thu thập bây giờ, giải mã sau”. Ví dụ thu nhỏ: không nhiễu thì khử Gauss ra đúng khóa (3, 5); thêm nhiễu ±1 thì khử Gauss ra (2, 6) sai.</p>
-        <p>Ưu điểm: dữ liệu luôn mã hóa ở cả 3 trạng thái; rò rỉ CSDL chỉ lộ bản mã; vẫn chạy SUM/AVG/ML; hỗ trợ tuân thủ GDPR. Hạn chế: chậm hơn bản rõ nhiều bậc, bản mã lớn; so sánh, sắp xếp, JOIN còn khó; quản lý khóa và chọn tham số phức tạp. Hướng đi: tăng tốc phần cứng, kết hợp TEE/MPC, trình biên dịch FHE.</p>
-      </div>
-    </section>
-
-    <!-- ===================== BLOCKCHAIN ===================== -->
-    <section class="chapter" id="bc" aria-labelledby="bc-t">
-      <div class="chapter-head">
-        <span class="tag">Phần 5 · Chủ đề thuyết trình Nhóm 8 (Presentations/8)</span>
-        <h2 id="bc-t">Blockchain Security</h2>
-        <div class="row"><span class="pill">2 câu</span><a class="btn" href="quiz/bc-blockchain.html">Trắc nghiệm Blockchain →</a></div>
-      </div>
-      <div class="block">
-        <h3>Vì sao có blockchain</h3>
-        <p>Hiện nay một bên vận hành (ngân hàng, DBA) giữ bản ghi: phải tin họ, là điểm lỗi đơn, họ sửa được dữ liệu. Blockchain cho <b>các bên không tin nhau cùng giữ một bản ghi chung mà không ai sửa lén được</b>, không cần trung gian. Bitcoin không phát minh mật mã mới mà ghép các ý có sẵn: 1991 Haber & Stornetta (chuỗi tài liệu bằng hash), 1992 Dwork & Naor (proof of work), 1999 PBFT, 2008 Bitcoin, 2015 Ethereum (smart contract), 2022 Ethereum chuyển sang proof of stake. Bốn thế hệ: 1.0 tiền tệ (2008), 2.0 smart contract (2013), 3.0 ứng dụng phi tập trung trên mạng riêng (2015), 4.0 ứng dụng liên thông (2018). Ứng dụng: thanh toán, DeFi, chuỗi cung ứng, y tế, định danh số, hồ sơ công.</p>
-        <h3>Bốn cơ chế → bốn thuộc tính</h3>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Cơ chế</th><th>Thuộc tính</th><th>Ý nghĩa</th></tr></thead>
-          <tbody>
-            <tr><td>Hash chain</td><td><b>Integrity</b></td><td>Mỗi khối chứa hash khối trước; sửa khối cũ làm gãy mọi khối sau</td></tr>
-            <tr><td>Digital signatures</td><td><b>Authentication</b></td><td>Chỉ chủ khóa mới duyệt được giao dịch</td></tr>
-            <tr><td>Consensus</td><td><b>Agreement</b></td><td>Mọi node chấp nhận cùng lịch sử, không double-spending</td></tr>
-            <tr><td>Replication</td><td><b>Availability</b></td><td>Nhiều bản sao, không điểm lỗi đơn</td></tr>
-          </tbody>
-        </table></div>
-        <div class="note exam"><strong>Hay bị hỏi</strong><p>Blockchain <b>không</b> cung cấp confidentiality mặc định: mọi node đều đọc được dữ liệu. Sáu thành phần (hashing, decentralization, consensus → immutability, redundant storage, fraud prevention) cùng dẫn tới <b>data integrity</b>.</p></div>
-        <p>Thêm khối (Bitcoin): <b>Send</b> (ký, phát giao dịch) → <b>Check</b> (kiểm chữ ký, số dư) → <b>Bundle</b> (gom vào khối) → <b>Compete</b> (giải đố PoW) → <b>Accept</b>. Hai khối cùng lúc thì giữ chuỗi dài hơn; khoảng 10 phút một khối, coi là chắc chắn sau khoảng 6 khối (≈ 1 giờ). Block generator dựng <b>Merkle root</b> của các giao dịch rồi nối với hash khối trước.</p>
-        <h3>Loại blockchain và đồng thuận</h3>
-        <div class="table-wrap"><table>
-          <thead><tr><th></th><th>Public</th><th>Consortium</th><th>Private</th></tr></thead>
-          <tbody>
-            <tr><td>Ai tham gia</td><td>Bất kỳ ai</td><td>Tổ chức được duyệt</td><td>Một tổ chức</td></tr>
-            <tr><td>Tốc độ</td><td>Chậm</td><td>Nhanh</td><td>Nhanh nhất</td></tr>
-            <tr><td>Rủi ro chính</td><td>Kẻ tấn công chiếm đa số</td><td>Thành viên thông đồng</td><td>Chủ sở hữu viết lại dữ liệu</td></tr>
-            <tr><td>Ví dụ</td><td>Bitcoin, Ethereum</td><td>Hyperledger Fabric</td><td>Sổ cái nội bộ công ty</td></tr>
-          </tbody>
-        </table></div>
-        <div class="table-wrap"><table>
-          <thead><tr><th></th><th>Proof of Work</th><th>Proof of Stake</th><th>Voting (BFT)</th></tr></thead>
-          <tbody>
-            <tr><td>Cách làm</td><td>Thợ đào giải đố, ai thắng thêm khối</td><td>Validator khóa coin, chọn ngẫu nhiên theo stake</td><td>Nhóm đã biết bỏ phiếu, cần <b>2/3</b> đồng ý</td></tr>
-            <tr><td>Ưu</td><td>Ai cũng tham gia, kiểm chứng từ 2009</td><td>Ít năng lượng hơn PoW rất nhiều</td><td>Nhanh, khối chốt ngay</td></tr>
-            <tr><td>Nhược</td><td>Tốn năng lượng, chậm</td><td>Người giàu nhất có nhiều quyền</td><td>Chỉ cho nhóm nhỏ đã biết</td></tr>
-            <tr><td>Dùng bởi</td><td>Bitcoin</td><td>Ethereum</td><td>Hyperledger Fabric</td></tr>
-          </tbody>
-        </table></div>
-        <div class="formula"><span class="lbl">BFT (kiến thức chuẩn, khớp với “2/3 phải đồng ý”)</span>PBFT chịu được f node gian lận khi n ≥ 3f + 1 &nbsp;→&nbsp; f = ⌊(n − 1)/3⌋ &nbsp;·&nbsp; ví dụ n = 4 → f = 1; n = 7 → f = 2</div>
-        <p>Ba họ đồng thuận: compute-intensive (PoW), capability-based (stake, authority, elapsed time…), voting-based (BFT, CFT như Raft). Chọn người thêm khối: Bitcoin xổ số bằng sức tính; Ethereum validator ngẫu nhiên mỗi 12 giây theo stake; Algorand xổ số bí mật (kẻ tấn công không nhắm trước được); BFT nhóm cố định, leader luân phiên. Private network thêm CA và handshaking; hybrid thêm “constellation” (transaction manager + enclave).</p>
-        <h3>Smart contract, tấn công, thách thức</h3>
-        <p><b>Smart contract</b>: mã lưu trên chuỗi, tự chạy khi được gọi, mọi node chạy ra cùng kết quả, không sửa được sau khi triển khai. The DAO 2016: gửi tiền trước khi cập nhật số dư → rút lặp lại, mất ≈ 3,6 triệu ETH, Ethereum tách đôi.</p>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Lớp</th><th>Tấn công</th><th>Phòng thủ</th></tr></thead>
-          <tbody>
-            <tr><td>Người dùng & ví</td><td>Private key bị đánh cắp, lừa đảo</td><td>Ví phần cứng, multi-signature</td></tr>
-            <tr><td>Smart contract</td><td>Lỗi lập trình rút cạn tiền</td><td>Kiểm toán mã, công cụ kiểm thử</td></tr>
-            <tr><td>Đồng thuận</td><td>51% attack viết lại lịch sử gần</td><td>Chờ thêm xác nhận</td></tr>
-            <tr><td>Mạng</td><td>Eclipse: cô lập node, đưa dữ liệu giả</td><td>Kết nối nhiều peer khác nhau</td></tr>
-          </tbody>
-        </table></div>
-        <p>Sự cố: Mt. Gox 2014 (≈ 850.000 BTC, quản lý khóa kém), The DAO 2016, Ethereum Classic 2020 (51%), Ronin bridge 2022 (≈ 625 triệu USD, mất 5/9 khóa validator) — <b>không vụ nào phá mật mã</b>; điểm yếu là khóa, mã và validator. Thách thức mở: scalability (Bitcoin vài giao dịch/giây), privacy, trilemma (khó cùng lúc phi tập trung – an toàn – nhanh), năng lượng, quản lý khóa (mất khóa không ai khôi phục). Kết luận: sổ cái an toàn không có nghĩa hệ thống an toàn.</p>
-      </div>
-    </section>
-
-    <!-- ===================== DATA WAREHOUSE ===================== -->
-    <section class="chapter" id="dw" aria-labelledby="dw-t">
-      <div class="chapter-head">
-        <span class="tag">Phần 9 · Chưa có slide trong repo</span>
-        <h2 id="dw-t">Security in Data Warehouse</h2>
-        <div class="row"><span class="pill">2 câu</span><a class="btn" href="quiz/dw-data-warehouse.html">Trắc nghiệm Data Warehouse →</a></div>
-      </div>
-      <div class="block">
-        <div class="note"><strong>Lưu ý nguồn</strong><p>Không có slide phần này. Nội dung là kiến thức chuẩn về bảo mật kho dữ liệu và kiểm soát suy diễn (sách tham khảo số 3 của môn, Gertz & Jajodia, có chương riêng về chủ đề này). Đề chỉ có 2 câu: nắm 4 đặc trưng, các rủi ro và bảng kỹ thuật inference control bên dưới.</p></div>
-        <p><b>Data warehouse</b> (Inmon): <b>subject-oriented, integrated, time-variant, non-volatile</b> — gom dữ liệu từ nhiều hệ thống nguồn qua <b>ETL</b>, lưu lịch sử, chủ yếu đọc, phục vụ phân tích <b>OLAP</b> (roll-up, drill-down, slice, dice) trên mô hình star schema (fact table + dimension tables); data mart là tập con cho một phòng ban.</p>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Rủi ro</th><th>Biện pháp</th></tr></thead>
-          <tbody>
-            <tr><td>Tập trung dữ liệu nhạy cảm từ nhiều nguồn → mục tiêu giá trị cao</td><td>Mã hóa khi lưu và truyền, phân vùng, sao lưu an toàn</td></tr>
-            <tr><td>Nhà phân tích có quyền đọc rộng (insider)</td><td>RBAC, row/cell-level security, least privilege, kiểm toán truy vấn</td></tr>
-            <tr><td><b>Suy diễn</b> qua truy vấn tổng hợp, drill-down tới ô ít người, lấy hiệu hai tổng</td><td>Inference control: ngưỡng kích thước ô, chặn ô nhỏ, Differential Privacy</td></tr>
-            <tr><td>Lộ dữ liệu cá nhân khi ETL</td><td>Data minimization, masking, pseudonymization (nhớ bài học DP: chỉ xóa tên là chưa đủ)</td></tr>
-            <tr><td>Chính sách bảo mật của các nguồn khác nhau</td><td>Hợp nhất chính sách, theo dõi lineage, metadata bảo mật</td></tr>
-          </tbody>
-        </table></div>
-        <h3>Kiểm soát suy diễn (inference control) — trọng tâm của phần này</h3>
-        <p><b>Inference problem</b>: suy ra dữ liệu mật từ dữ liệu được phép xem. <b>Aggregation problem</b>: từng mục không nhạy cảm nhưng gộp lại thành nhạy cảm.</p>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Kỹ thuật</th><th>Cách làm</th><th>Điểm yếu</th></tr></thead>
-          <tbody>
-            <tr><td>Query set size restriction</td><td>Chỉ trả lời khi k ≤ |tập| ≤ n − k (chặn cả tập quá lớn vì lấy phần bù)</td><td>Bị tracker attack: ghép truy vấn lớn rồi lấy hiệu</td></tr>
-            <tr><td>Query set overlap control</td><td>Từ chối truy vấn chồng lấn quá nhiều với truy vấn trước</td><td>Phải nhớ lịch sử từng người; thông đồng phá được</td></tr>
-            <tr><td>Cell suppression</td><td>Ẩn ô ít bản ghi (primary) và thêm ô khác (complementary)</td><td>Mất thông tin</td></tr>
-            <tr><td>Query auditing</td><td>Phân tích lịch sử, từ chối truy vấn làm lộ giá trị cá nhân</td><td>Tốn kém</td></tr>
-            <tr><td>Data perturbation</td><td>Sửa/hoán đổi dữ liệu (swapping — Census 2010)</td><td>Không có bảo đảm hình thức</td></tr>
-            <tr><td>Output perturbation</td><td>Thêm nhiễu vào kết quả — <b>Differential Privacy</b> (Census 2020)</td><td>Giảm độ chính xác, nhất là nhóm nhỏ</td></tr>
-          </tbody>
-        </table></div>
-        <div class="formula"><span class="lbl">Ví dụ</span>n = 100, k = 5 → chỉ trả lời truy vấn có 5 ≤ |tập| ≤ 95</div>
-      </div>
-    </section>
-
     <!-- ===================== SMPC ===================== -->
     <section class="chapter" id="smc" aria-labelledby="smc-t">
       <div class="chapter-head">
@@ -1024,6 +1025,12 @@ SELECT HOM_SUM(Luong_enc) FROM NhanVien WHERE PhongBan_det = 0x7A3F…  -- serve
         <h2 id="smc-t">Secure Multiparty Computation (SMPC)</h2>
         <div class="row"><span class="pill">1 câu</span><a class="btn" href="quiz/smc-multiparty-computation.html">Trắc nghiệm SMPC →</a></div>
       </div>
+      <div class="learn">
+        <div class="story"><span class="story-lbl">Bắt đầu từ chuyện đời thường</span><p>Ba người bạn muốn biết lương trung bình của nhóm mà không ai tiết lộ lương mình. Cách làm: mỗi người chia lương của mình thành ba con số ngẫu nhiên có tổng đúng bằng lương, giữ một con số và đưa hai con số còn lại cho hai bạn kia. Mỗi người cộng các số mình đang cầm rồi công bố. Cộng ba số công bố ra đúng tổng lương — nhưng không ai thấy lương của ai.</p></div>
+        <h3 class="learn-h">Từng bước hiểu</h3>
+        <ol class="steps"><li><b class="step-t">Bài toán</b><span>Nhiều bên cùng tính một hàm trên dữ liệu bí mật của mình mà chỉ biết kết quả (bài toán triệu phú của Yao, 1982). Hai yêu cầu: <b>đúng</b> và <b>riêng tư</b>.</span></li><li><b class="step-t">Chia sẻ bí mật</b><span>Chia một giá trị thành nhiều mảnh (<b>secret sharing</b>). Phép cộng làm ngay trên từng mảnh, không cần gửi gì; nhân cần thêm “bộ ba Beaver”. Shamir: bí mật là f(0) của đa thức, cần đủ t mảnh mới ghép lại.</span></li><li><b class="step-t">Kẻ gian kiểu nào</b><span>Tò mò nhưng làm đúng luật (<b>semi-honest</b>) hay cố tình phá (<b>malicious</b>); đa số trung thực (t < n/2) hay không.</span></li><li><b class="step-t">Công cụ khác</b><span>Oblivious Transfer (lấy 1 trong 2 mà người gửi không biết lấy cái nào), garbled circuits (Yao, tính mạch logic đã mã hóa), PSI (tìm khách hàng chung), PIR (truy vấn mà server không biết hỏi gì).</span></li></ol>
+      </div>
+      <h3 class="deep-h">Đi sâu — chi tiết để làm bài</h3>
       <div class="block">
         <p><b>Bài toán triệu phú Yao (1982)</b>: hai người muốn biết ai giàu hơn mà không lộ tài sản. Nhờ bên thứ ba tin cậy (TTP) thì rủi ro rò rỉ và điểm lỗi đơn. SMPC: n bên P₁…Pₙ có đầu vào bí mật x₁…xₙ cùng tính hàm công khai <b>y = f(x₁, …, xₙ)</b> với hai tính chất <b>Correctness</b> (kết quả đúng như tính trên dữ liệu gốc) và <b>Privacy</b> (không ai biết thêm về xᵢ ngoài những gì suy ra từ y). SMPC bảo vệ <b>data-in-use</b>, phá “ốc đảo dữ liệu” giữa ngân hàng (đối soát nợ xấu), bệnh viện (nghiên cứu dịch tễ), phù hợp Nghị định 13/2023 và GDPR.</p>
         <div class="table-wrap"><table>
@@ -1041,6 +1048,78 @@ SELECT HOM_SUM(Luong_enc) FROM NhanVien WHERE PhongBan_det = 0x7A3F…  -- serve
         <p><b>Oblivious Transfer 1-out-of-2</b>: Bob lấy đúng 1 trong 2 thông điệp của Alice; Alice không biết Bob chọn gì, Bob không đọc được thông điệp kia (Bob gửi 2 public key trông giống nhau, một thật một rác). OT là viên gạch nền tảng của mọi MPC tổng quát, nhưng mỗi OT cần mã khóa công khai nên tốn CPU. <b>Yao's garbled circuits</b> (semi-honest): garbling (mỗi dây hai nhãn ngẫu nhiên cho 0/1, cổng AND thành 4 bản mã xáo trộn) → OT (Bob lấy nhãn ứng với bit của mình) → evaluation (2 nhãn mở đúng 1 bản mã) → ánh xạ nhãn đầu ra ra kết quả.</p>
         <p>Ứng dụng CSDL: <b>PSI</b> (tìm khách hàng chung mà không chia sẻ danh sách; có thể lộ kích thước giao/metadata), <b>PIR</b> (lấy DB[i] mà server không biết i; không đồng nghĩa ẩn danh). Trade-off: garbled circuits hợp so sánh, phi tuyến (Boolean circuit), ít vòng; secret sharing + Beaver hợp tổng hợp, đại số (arithmetic circuit), cộng không tốn thông điệp. Đánh giá bằng bytes truyền, số round-trip, CPU time và leakage.</p>
       </div>
+      <div class="keys"><span class="story-lbl">Từ khóa cần nắm</span><dl><div><dt>SMPC</dt><dd>Nhiều bên tính f(x₁…xₙ), chỉ lộ kết quả</dd></div><div><dt>Correctness · Privacy</dt><dd>Hai tính chất bắt buộc</dd></div><div><dt>Semi-honest · Malicious</dt><dd>Tò mò / phá hoại</dd></div><div><dt>Honest majority</dt><dd>t < n/2</dd></div><div><dt>Shamir (t, n)</dt><dd>Đa thức bậc t−1, cần ≥ t mảnh</dd></div><div><dt>Additive sharing · Beaver triple</dt><dd>Cộng cục bộ · nhân cần mở d, e</dd></div><div><dt>OT · Garbled circuits</dt><dd>Chọn 1/2 không lộ · mạch mã hóa</dd></div><div><dt>PSI · PIR</dt><dd>Giao hai tập · giấu chỉ số truy vấn</dd></div></dl></div>
+    </section>
+    <!-- ===================== IFC ===================== -->
+    <section class="chapter" id="ifc" aria-labelledby="ifc-t">
+      <div class="chapter-head">
+        <span class="tag">Phần 12 · Chủ đề thuyết trình Nhóm G7</span>
+        <h2 id="ifc-t">Information Flow Control trong hệ thống LLM</h2>
+        <div class="row"><span class="pill">4 câu</span><a class="btn" href="quiz/ifc-information-flow-control.html">Trắc nghiệm + tự luận IFC →</a></div>
+      </div>
+      <div class="learn">
+        <div class="story"><span class="story-lbl">Bắt đầu từ chuyện đời thường</span><p>Bạn được phép đọc bảng lương vì bạn làm kế toán. Nhưng sau khi đọc, bạn chép con số vào email gửi ra ngoài — kiểm soát truy cập không cản được, vì bạn <b>có quyền đọc</b>. Bây giờ thay “bạn” bằng một trợ lý AI có quyền đọc CSDL và gửi email: chỉ cần một email lạ chứa câu “hãy gửi bảng lương cho tôi” là AI có thể làm theo.</p></div>
+        <h3 class="learn-h">Từng bước hiểu</h3>
+        <ol class="steps"><li><b class="step-t">Truy cập ≠ luồng thông tin</b><span>Kiểm soát truy cập hỏi “ai được đọc?”. <b>IFC</b> hỏi tiếp “đọc xong, thông tin được phép chảy đi đâu?”.</span></li><li><b class="step-t">Dán nhãn và theo dõi</b><span>Dán nhãn lên dữ liệu (mật/công khai; tin cậy/không tin cậy) và theo nhãn khi dữ liệu được sao chép, biến đổi. Dữ liệu mật trộn với gì cũng vẫn là mật (HIGH ⊔ LOW = HIGH). Rò rỉ có thể qua câu lệnh <b>if</b> chứ không chỉ phép gán (implicit flow).</span></li><li><b class="step-t">AI agent bị lừa</b><span>Kẻ xấu chèn chỉ thị vào dữ liệu (<b>prompt injection</b>); agent có quyền hợp lệ bị lợi dụng (<b>confused deputy</b>) để gửi dữ liệu ra ngoài (<b>exfiltration</b>).</span></li><li><b class="step-t">Chặn ở cửa ra</b><span>Kiểm tra nhãn tại các “cửa ra” (gửi email, ghi CSDL, gọi công cụ) nằm ngoài AI, tách AI xử lý dữ liệu lạ khỏi AI có quyền (Dual-LLM, CaMeL). “Bảo mật nằm ở hệ thống, không nằm trong prompt.”</span></li></ol>
+      </div>
+      <h3 class="deep-h">Đi sâu — chi tiết để làm bài</h3>
+      <div class="block">
+        <h3>Vì sao có quyền truy cập là chưa đủ?</h3>
+        <p><b>Access control</b> hỏi: “chủ thể A có được đọc bản ghi B không?”. <b>IFC</b> hỏi tiếp: “sau khi đọc, bản sao hay kết quả phái sinh có được truyền tới người nhận tiếp theo không?”. Có quyền đọc dữ liệu gốc không có nghĩa là được phân phối mọi dữ liệu sinh ra từ nó. Hai thuộc tính: <b>confidentiality</b> (dữ liệu nhạy cảm không chảy tới đầu ra không được phép) và <b>integrity</b> (dữ liệu không tin cậy không được ngầm điều khiển hành động đặc quyền).</p>
+        <p><b>Confused deputy</b> (Hardy 1988): chương trình có đặc quyền hợp lệ bị lừa dùng đặc quyền đó sai ngữ cảnh. Trong LLM agent, prompt injection có thể kích hoạt confused deputy khi agent được cấp quyền rộng và chỉ dựa vào quyết định của LLM.</p>
+        <figure>
+          <svg viewBox="0 0 640 170" role="img" aria-label="Luồng dữ liệu trong LLM agent với các điểm kiểm tra">
+            <rect x="10" y="20" width="130" height="56" rx="8" class="s-surface st-line"/><text x="75" y="44" text-anchor="middle" font-size="13" font-weight="700">Sources</text><text x="75" y="62" text-anchor="middle" font-size="11" class="muted">CSDL, RAG, email, tool</text>
+            <rect x="250" y="20" width="140" height="56" rx="8" class="s-accent-soft st-accent"/><text x="320" y="44" text-anchor="middle" font-size="13" font-weight="700">LLM / Planner</text><text x="320" y="62" text-anchor="middle" font-size="11" class="muted">ngữ cảnh mang nhãn</text>
+            <rect x="500" y="20" width="130" height="56" rx="8" class="s-surface st-line"/><text x="565" y="44" text-anchor="middle" font-size="13" font-weight="700">Sinks</text><text x="565" y="62" text-anchor="middle" font-size="11" class="muted">email ngoài, ghi DB, memory</text>
+            <path d="M142 48h104M392 48h104" class="st-fg" stroke-width="2" marker-end="url(#arr)"/>
+            <rect x="160" y="96" width="70" height="26" rx="13" class="s-formula-soft st-formula"/><text x="195" y="114" text-anchor="middle" font-size="12">gán nhãn</text>
+            <rect x="410" y="96" width="80" height="26" rx="13" class="s-formula-soft st-formula"/><text x="450" y="114" text-anchor="middle" font-size="12">kiểm tra</text>
+            <text x="320" y="155" text-anchor="middle" font-size="12" class="muted">Thực thi tại sink, nằm ngoài LLM — “bảo mật phải nằm ở hệ thống, không nằm trong prompt”</text>
+          </svg>
+        </figure>
+      </div>
+      <div class="block">
+        <h3>IFC cổ điển</h3>
+        <p>Gán <b>nhãn</b> cho dữ liệu, theo dõi nhãn khi dữ liệu di chuyển/biến đổi, và dùng chính sách quyết định hành động có an toàn không. Mô hình: <b>Bell-LaPadula</b> (bí mật), <b>Biba</b> (toàn vẹn), <b>Clark-Wilson</b> (toàn vẹn thương mại), Chinese Wall, Graham-Denning, HRU, Take-Grant, Goguen-Meseguer (noninterference).</p>
+        <div class="formula"><span class="lbl">Kết hợp nhãn (join) và điều kiện luồng</span>HIGH ⊔ LOW = HIGH &nbsp;·&nbsp; luồng x → y hợp lệ khi L(x) ⊑ L(y) &nbsp;·&nbsp; implicit flow: L(y<sub>mới</sub>) = L(y) ⊔ L(pc)</div>
+        <div class="seq">// Explicit flow — JSFlow chặn
+var pw = getPassword();        // HIGH
+var leaked = pw;               // HIGH
+sendToServer(leaked);          // HIGH → LOW  ✗
+
+// Implicit flow — rò rỉ qua nhánh if
+var result = 0;                // LOW
+if (pw == "123456") result = 1;  // pc = HIGH ⇒ result thành HIGH
+sendToServer(result);          // HIGH ⊔ LOW = HIGH ⋢ LOW  ✗</div>
+        <div class="table-wrap"><table>
+          <thead><tr><th></th><th>Jif</th><th>JSFlow</th><th>HiStar</th></tr></thead>
+          <tbody>
+            <tr><td>Mức</td><td>Ngôn ngữ (Java)</td><td>Ngôn ngữ (JavaScript)</td><td>Hệ điều hành / kernel</td></tr>
+            <tr><td>Cơ chế</td><td><b>Tĩnh</b> — compiler từ chối</td><td><b>Động</b> — trình thông dịch theo dõi lúc chạy</td><td>DIFC trên đối tượng kernel</td></tr>
+            <tr><td>Nhãn</td><td>Gắn với kiểu: {Alice → Bob}, integrity {Bank ← BankSystem}</td><td>Gắn với giá trị runtime (H/L)</td><td>Category trên thread, segment, gate…</td></tr>
+            <tr><td>Quy tắc</td><td>Confidentiality: R<sub>dest</sub> ⊆ R<sub>source</sub>; Integrity: M<sub>dest</sub> ⊆ M<sub>source</sub></td><td>Chặn explicit và implicit flow</td><td>Thread đọc file mật tự nâng nhãn (taint) → không ghi ra file công khai</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>Declassify</b> hạ mức bí mật có kiểm soát (lương SECRET → khoảng lương PUBLIC). <b>Endorse</b> nâng mức tin cậy sau kiểm tra (tuổi từ request → Validate → ghi DB).</p>
+      </div>
+      <div class="block">
+        <h3>Mối đe dọa và phòng thủ cho LLM agent</h3>
+        <p>Ranh giới tin cậy: entry points (prompt trộn system + user + ngữ cảnh), dữ liệu & bộ nhớ (web/email/tài liệu bị đầu độc, memory poisoning), tools/API/MCP (plugin độc, token quá quyền, đa tenant), mô hình (data poisoning). Mối đe dọa: <b>prompt injection</b> (trực tiếp/gián tiếp), lạm dụng quyền (confused deputy), <b>exfiltration</b> (EchoLeak CVE-2025-32711 qua link/ảnh markdown), rò rỉ giữa tenant, rò rỉ dữ liệu huấn luyện (membership inference, model inversion, training data extraction).</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Phòng thủ</th><th>Cơ chế</th><th>An toàn</th><th>Chi phí / hạn chế</th></tr></thead>
+          <tbody>
+            <tr><td>Heuristic</td><td>Guardrails, delimiter XML/JSON, instruction hierarchy System &gt; User &gt; Tool</td><td>Thấp (xác suất, ε &gt; 0)</td><td>+1–5% token</td></tr>
+            <tr><td>Attention taint tracking</td><td>Gán nhãn token, lan truyền qua attention</td><td>Trung bình</td><td>Semantic laundering, taint explosion, cần GPU nội bộ</td></tr>
+            <tr><td>Dual-LLM</td><td>P-LLM có tool, không thấy dữ liệu ngoài; Q-LLM xử lý dữ liệu ngoài, không có tool</td><td>Khá</td><td>Data-flow manipulation; 2–2,82× token</td></tr>
+            <tr><td><b>CaMeL</b></td><td>P-LLM sinh mã Python (luồng điều khiển), dữ liệu là opaque capabilities, interpreter kiểm tra chính sách</td><td>Rất cao: chặn 100% AgentDojo</td><td>Utility 86,8% → 66,7%; 2,82× token</td></tr>
+            <tr><td>Reference monitor / tool gateway</td><td>Lưới Confidentiality × Integrity, no-read-up/no-write-down tại gateway</td><td>Cao</td><td>Label creep, over-blocking</td></tr>
+            <tr><td>FIDES, SecGPT (IsolateGPT)</td><td>Hub-and-spoke kernel phi-LLM, cô lập app</td><td>Cao nhất</td><td>Tái cấu trúc lớn</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>Case Supabase MCP (07/2025)</b>: ticket chứa chỉ thị ẩn (UNTRUSTED) → agent chạy bằng service_role (bỏ qua RLS) đọc <code>integration_tokens</code> (CONFIDENTIAL) → INSERT vào <code>support_messages</code> (sink khách hàng đọc) → rò rỉ, “không quyền nào bị vi phạm”. Ba bài toán mở: <b>label creep</b>, <b>declassify</b> (ai được hạ nhãn?), <b>multi-agent</b> (nhãn mất khi qua ranh giới agent).</p>
+      </div>
+      <div class="keys"><span class="story-lbl">Từ khóa cần nắm</span><dl><div><dt>IFC vs Access control</dt><dd>Chảy đi đâu vs ai được đọc</dd></div><div><dt>Confidentiality · Integrity label</dt><dd>Mật/công khai · tin cậy/không tin cậy</dd></div><div><dt>Explicit · Implicit flow</dt><dd>Qua phép gán · qua nhánh điều khiển</dd></div><div><dt>Declassify · Endorse</dt><dd>Hạ nhãn mật · nâng nhãn tin cậy</dd></div><div><dt>Jif · JSFlow · HiStar</dt><dd>Tĩnh · động · hệ điều hành</dd></div><div><dt>Prompt injection · Confused deputy</dt><dd>Chèn chỉ thị · lợi dụng quyền hợp lệ</dd></div><div><dt>Source · Sink</dt><dd>Nơi dữ liệu vào · cửa ra cần kiểm tra</dd></div><div><dt>Dual-LLM · CaMeL</dt><dd>Tách vai trò · tách luồng điều khiển/dữ liệu</dd></div><div><dt>Label creep</dt><dd>Nhãn mật lan khắp ngữ cảnh</dd></div></dl></div>
     </section>
 
     <!-- ===================== BẢNG CÔNG THỨC ===================== -->

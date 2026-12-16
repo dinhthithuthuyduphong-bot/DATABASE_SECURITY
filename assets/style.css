@@ -207,3 +207,18 @@ canvas.plot { width: 100%; height: 200px; display: block; background: var(--bg);
   section.chapter { break-inside: auto; }
   .table-wrap, .formula, .seq { overflow: visible; white-space: normal; }
 }
+/* Học từ đầu: chuyện đời thường → từng bước → từ khóa */
+.learn { display: grid; gap: 1rem; max-width: 74ch; }
+.story { background: var(--accent-soft); border-radius: 10px; padding: 1rem 1.1rem; display: grid; gap: 0.4rem; font-size: 1.03rem; }
+.story-lbl { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.learn-h, .deep-h { font-size: 1.05rem; }
+.deep-h { color: var(--muted); border-top: 1px dashed var(--line); padding-top: 1rem; max-width: 74ch; }
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: st; display: grid; gap: 0.7rem; }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: 0.7rem; }
+.steps li::before { content: counter(st); grid-row: span 2; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: var(--bg); display: grid; place-items: center; font: 700 0.95rem var(--font-display); }
+.steps .step-t { font-family: var(--font-display); font-weight: 600; }
+.keys { border: 2px solid var(--formula); background: var(--formula-bg); border-radius: 10px; padding: 0.9rem 1rem; display: grid; gap: 0.5rem; max-width: 74ch; }
+.keys dl { margin: 0; display: grid; gap: 0.35rem; }
+.keys dl div { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0.8rem; border-bottom: 1px solid var(--line); padding-bottom: 0.3rem; }
+.keys dt { font-weight: 700; } .keys dd { margin: 0; }
+@media (max-width: 560px) { .keys dl div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } }
