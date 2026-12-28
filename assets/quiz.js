@@ -334,5 +334,5 @@
     newBtn.addEventListener("click", function () { if (tick) clearInterval(tick); start(work, minutes, order); window.scrollTo(0, 0); });
   }
 
-  window.QZ = { R: R, renderTopic: renderTopic, renderExam: renderExam, ORDER: ORDER, BLUEPRINT: BLUEPRINT, store: store };
+  window.QZ = { R: R, renderTopic: renderTopic, renderExam: renderExam, ORDER: ORDER, BLUEPRINT: BLUEPRINT, store: store, el: el, prepare: prepare, renderQuestion: renderQuestion, gradeOne: gradeOne };
 })();

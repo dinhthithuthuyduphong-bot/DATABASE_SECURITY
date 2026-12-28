@@ -164,7 +164,7 @@ BANK.ifc = {
       a: 0, e: "Jif phát hiện lỗi trước khi chạy; JSFlow theo dõi lúc chạy; HiStar gán nhãn cho mọi đối tượng kernel (DIFC)." },
     { q: "Trong Jif, luồng confidentiality từ nguồn sang đích hợp lệ khi nào?",
       o: ["Tập người đọc của đích là tập con của nguồn (R_dest ⊆ R_source)", "Tập người đọc của đích lớn hơn nguồn", "Đích không có nhãn", "Luôn hợp lệ"],
-      a: 0, e: "Dữ liệu chỉ được chảy tới nơi có chính sách đọc chặt bằng hoặc chặt hơn nguồn. Với integrity: M_dest ⊆ M_source." },
+      a: 0, e: "Dữ liệu chỉ được chảy tới nơi có chính sách đọc chặt bằng hoặc chặt hơn nguồn. Với integrity, slide 19 ghi M_dest ⊆ M_source, nhưng theo Jif Reference Manual thì chiều đúng là writers(source) ⊆ writers(dest): nguồn kém tin cậy không được ghi vào đích tin cậy." },
     { q: "Declassify và endorse là gì?",
       o: ["Declassify hạ mức bí mật (cho phép tiết lộ có kiểm soát); endorse nâng mức tin cậy (tin dữ liệu sau khi kiểm tra)", "Hai cách mã hóa", "Declassify xóa dữ liệu; endorse sao lưu", "Hai mô hình LLM"],
       a: 0, e: "Ví dụ: lương SECRET → declassify thành khoảng lương PUBLIC; tuổi từ request (LOW integrity) → Validate → endorse → ghi vào DB tin cậy." },
