@@ -86,7 +86,7 @@
         <h2 id="lt-t">Cấu trúc đề & lộ trình ôn để đạt 10 điểm</h2>
       </div>
       <div class="block">
-        <p><b>Có 30 phút cho mỗi phần?</b> Dùng cột “Ôn nhanh”: bộ câu rút gọn đi đúng thứ tự cheatsheet 15 trang, mỗi câu chỉ rõ note nằm ở trang nào, cột nào. Cột “Ngân hàng đầy đủ” để dành khi còn thời gian. Xong hết thì làm <a href="de-thi-thu.html">đề thi thử 50 câu</a>.</p>
+        <p><b>Có 30 phút cho mỗi phần?</b> Dùng cột “Ôn nhanh”: bộ câu rút gọn đi đúng thứ tự cheatsheet 15 trang, mỗi câu chỉ rõ note nằm ở trang nào, cột nào. Phần có tính toán thêm vòng 2 theo Ghi chú ôn thi; phần <a href="on-nhanh.html#p14">Mapping</a> luyện nối 12 chủ đề theo Sơ đồ. Cột “Ngân hàng đầy đủ” để dành khi còn thời gian. Xong hết thì làm <a href="de-thi-thu.html">đề thi thử 50 câu</a>.</p>
         <div class="table-wrap"><table id="roadmap">
           <thead><tr><th>Phần thi</th><th class="num">Câu trong đề</th><th>Ôn nhanh theo cheatsheet</th><th>Kết quả tốt nhất</th><th>Ngân hàng đầy đủ</th></tr></thead>
           <tbody></tbody>
@@ -1175,6 +1175,7 @@ sendToServer(result);          // HIGH ⊔ LOW = HIGH ⋢ LOW  ✗</div>
 <script src="assets/quiz.js"></script>
 <script src="assets/drill-bank-1.js"></script>
 <script src="assets/drill-bank-2.js"></script>
+<script src="assets/drill-bank-3.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1186,7 +1187,7 @@ sendToServer(result);          // HIGH ⊔ LOW = HIGH ⋢ LOW  ✗</div>
     var status = best ? '<span class="verdict-chip ' + (best.r === best.t ? "ok" : "mid") + '">' + best.r + "/" + best.t + "</span>" : '<span style="color:var(--muted)">chưa làm</span>';
     var full = row ? row[1].map(function (k) { return '<a href="quiz/' + PAGES[k] + '.html">' + BANK[k].mcq.length + " câu</a>"; }).join(" + ") : "";
     var tr = document.createElement("tr");
-    tr.innerHTML = "<td>" + (row ? row[0] : P.name) + '</td><td class="num">' + (P.exam || "") + '</td><td><a href="on-nhanh.html#p' + P.id + '"><b>' + P.qs.length + " câu</b></a> · từ trang " + P.page + "</td><td>" + status + "</td><td>" + full + "</td>";
+    tr.innerHTML = "<td>" + (row ? row[0] : P.name) + '</td><td class="num">' + (P.exam || "") + '</td><td><a href="on-nhanh.html#p' + P.id + '"><b>' + P.qs.length + " câu</b></a>" + (P.calc ? " + <a href=\"on-nhanh.html#p" + P.id + "t\">" + P.calc.length + " câu tính</a>" : "") + (P.map ? "" : " · từ trang " + P.page) + "</td><td>" + status + "</td><td>" + full + "</td>";
     tb.appendChild(tr);
   });
   /* ---------- Giao diện sáng/tối ---------- */

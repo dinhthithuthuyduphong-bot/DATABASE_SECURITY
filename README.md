@@ -9,7 +9,7 @@ Link GitHub Pages: https://dinhthithuthuyduphong-bot.github.io/DATABASE_SECURITY
 | File | Nội dung |
 |---|---|
 | [`index.html`](index.html) | **Lý thuyết** đầy đủ bằng tiếng Việt cho 12 phần thi, công thức giải thích từng ký hiệu, hình minh họa, ô tính toán tương tác, **bảng lộ trình ôn có lưu tiến độ** và **bảng công thức tổng hợp** (in ra được — đề cho mang tài liệu giấy). |
-| [`on-nhanh.html`](on-nhanh.html) | **Ôn nhanh 30 phút/phần theo cheatsheet**: 202 câu rút gọn, đi đúng thứ tự mục lục cheatsheet 15 trang; mỗi câu chỉ rõ note ở trang, cột nào. |
+| [`on-nhanh.html`](on-nhanh.html) | **Ôn nhanh 30 phút/phần theo cheatsheet**: 202 câu tra cheatsheet, thêm vòng 2 gồm 57 câu theo Ghi chú ôn thi và 16 câu mapping theo Sơ đồ liên kết chủ đề; mỗi câu chỉ rõ note ở trang, cột nào. |
 | [`quiz/`](quiz/) | 13 trang **ngân hàng câu hỏi đầy đủ** (≈ 500 câu trắc nghiệm phủ mọi ý trong slide + câu tính toán sinh số liệu ngẫu nhiên) và tự luận. Bấm **OK** → hiện đáp án và lời giải chi tiết; bấm **Luyện lại các câu sai** để làm lại tới khi đúng hết. |
 | [`de-thi-thu.html`](de-thi-thu.html) | **Đề thi thử 50 câu / 70 phút** theo đúng số câu từng phần cô công bố; chấm điểm theo 12 phần, lời giải từng câu, mỗi lần một đề khác. |
 | `assets/` | CSS và JavaScript dùng chung (ngân hàng câu hỏi `bank-*.js`, engine `quiz.js`). |
